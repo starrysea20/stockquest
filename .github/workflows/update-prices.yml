@@ -2,7 +2,7 @@ name: Update Daily KOSPI Closing Prices
 
 on:
   schedule:
-    #  매일 오전 9시 (한국시간 KST = UTC 00:00) 전일 종가 자동 반영
+    # 매일 오전 9시 (한국시간 KST = UTC 00:00) 전일 종가 자동 반영
     - cron: '0 0 * * *'
   workflow_dispatch: # GitHub Actions 탭에서 수동 즉시 실행 버튼 활성화
 
@@ -19,15 +19,22 @@ jobs:
           import os, json, urllib.request, urllib.parse
           from datetime import datetime, timezone
 
-          url_base = os.environ["SUPABASE_URL"].rstrip("/")
-          sb_key = os.environ["SUPABASE_KEY"]
+          raw_url = os.environ.get("SUPABASE_URL", "").strip()
+          sb_key = os.environ.get("SUPABASE_KEY", "").strip()
+
+          if not raw_url or not sb_key:
+              raise RuntimeError("GitHub Secrets(SUPABASE_URL 또는 SUPABASE_SERVICE_ROLE_KEY)가 비어 있습니다.")
+
+          url_base = raw_url.split("/rest/v1")[0].rstrip("/")
 
           sb_headers = {
               "apikey": sb_key,
-              "Authorization": f"Bearer {sb_key}",
               "Content-Type": "application/json",
               "Prefer": "return=minimal"
           }
+          # 구버전 JWT(eyJ...) 키일 때만 Bearer 헤더 추가 (새 sb_secret_ 키는 apikey 헤더만 사용)
+          if not sb_key.startswith("sb_"):
+              sb_headers["Authorization"] = f"Bearer {sb_key}"
 
           req = urllib.request.Request(
               f"{url_base}/rest/v1/assets?select=ticker,name,asset_type,yahoo_symbol,current_price,prev_close",
@@ -72,7 +79,6 @@ jobs:
                   old_price = float(item["current_price"])
 
                   if item["asset_type"] == "index":
-                      # 코스피 지수는 게임 시작 기준선(prev_close) 대비 누적 수익률 계산
                       base_price = float(item["prev_close"]) if float(item["prev_close"]) > 0 else old_price
                       chg_rate = round(((new_price - base_price) / base_price) * 100, 2)
                       payload = {
@@ -81,7 +87,6 @@ jobs:
                           "updated_at": datetime.now(timezone.utc).isoformat()
                       }
                   else:
-                      # 개별 종목·ETF: 주말·공휴일(가격 변동 없음)에는 직전 거래일 등락률 보존
                       new_int = round(new_price)
                       if new_int == round(old_price):
                           print(f"Skipped {item['name']} ({ticker}): market closed / unchanged ({new_int})")
