@@ -2,6 +2,7 @@ name: Update Daily KOSPI Closing Prices
 
 on:
   schedule:
+    # 매일 오전 9시 (한국시간 KST = UTC 00:00) 전일 종가 자동 반영
     - cron: '0 0 * * *'
   workflow_dispatch:
 
@@ -18,22 +19,28 @@ jobs:
           import os, json, urllib.request, urllib.parse, urllib.error
           from datetime import datetime, timezone
 
-          raw_url = os.environ.get("SUPABASE_URL", "").strip("[] \n\r\t")
-          url_base = raw_url.split("/rest/v1")[0].rstrip("/") if raw_url else "https://whzzzrvrxocqpinskmnf.supabase.co"
-          sb_key = os.environ.get("SUPABASE_KEY", "").strip()
+          raw_url = os.environ.get("SUPABASE_URL", "").strip("[] \n\r\t\"'")
+          if raw_url.lower().startswith("https://"):
+              raw_url = "https://" + raw_url[8:]
+          elif raw_url.lower().startswith("http://"):
+              raw_url = "http://" + raw_url[7:]
 
-          for token in sb_key.split():
+          url_base = raw_url.split("/rest/v1")[0].rstrip("/") if raw_url else "https://whzzzrvrxocqpinskmnf.supabase.co"
+          raw_key = os.environ.get("SUPABASE_KEY", "").strip()
+
+          sb_key = ""
+          for token in raw_key.split():
               if token.startswith("sb_secret_") or token.startswith("eyJ"):
                   sb_key = token
                   break
 
           if not sb_key:
-              raise RuntimeError("GitHub Secrets에 SUPABASE_SERVICE_ROLE_KEY가 없습니다.")
+              raise RuntimeError("GitHub Secrets에 SUPABASE_SERVICE_ROLE_KEY가 없거나 형식이 올바르지 않습니다.")
 
           headers = {
               "apikey": sb_key,
               "Content-Type": "application/json",
-              "Prefer": "return=minimal"
+              "Prefer": "return=representation"
           }
           if sb_key.startswith("eyJ"):
               headers["Authorization"] = f"Bearer {sb_key}"
@@ -47,15 +54,22 @@ jobs:
                   assets = json.loads(res.read().decode("utf-8"))
           except urllib.error.HTTPError as e:
               body = e.read().decode("utf-8", errors="ignore")
-              raise RuntimeError(f"Supabase 인증 오류 (HTTP {e.code}): {body}")
+              raise RuntimeError(f"Supabase 연결 실패 (HTTP {e.code}): {body}")
+
+          print(f"Connected to Supabase. Loaded {len(assets)} assets.")
 
           def fetch_price(asset):
               ticker = asset["ticker"]
               atype = asset["asset_type"]
               ysym = urllib.parse.quote(asset["yahoo_symbol"])
               ua = {"User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/126.0 Mobile Safari/537.36"}
+
+              # 1순위: 네이버 증권 모바일 API
               try:
-                  n_url = "https://m.stock.naver.com/api/index/KOSPI/basic" if (atype == "index" and ticker == "KOSPI") else f"https://m.stock.naver.com/api/stock/{ticker}/basic"
+                  if atype == "index" and ticker == "KOSPI":
+                      n_url = "https://m.stock.naver.com/api/index/KOSPI/basic"
+                  else:
+                      n_url = f"https://m.stock.naver.com/api/stock/{ticker}/basic"
                   with urllib.request.urlopen(urllib.request.Request(n_url, headers=ua), timeout=10) as n_res:
                       n_data = json.loads(n_res.read().decode("utf-8"))
                       raw_p = n_data.get("closePrice") or n_data.get("stockEndPrice")
@@ -64,27 +78,39 @@ jobs:
               except Exception as e:
                   print(f"[Naver fallback] {ticker}: {e}")
 
+              # 2순위: Yahoo Finance v8 차트 API
               y_url = f"https://query1.finance.yahoo.com/v8/finance/chart/{ysym}?range=5d&interval=1d"
               with urllib.request.urlopen(urllib.request.Request(y_url, headers=ua), timeout=10) as y_res:
                   y_data = json.loads(y_res.read().decode("utf-8"))
                   return float(y_data["chart"]["result"][0]["meta"]["regularMarketPrice"])
 
+          updated_cnt = 0
           for item in assets:
               ticker = item["ticker"]
               try:
                   new_price = fetch_price(item)
                   old_price = float(item["current_price"])
+
                   if item["asset_type"] == "index":
                       base = float(item["prev_close"]) if float(item["prev_close"]) > 0 else old_price
                       chg = round(((new_price - base) / base) * 100, 2)
-                      payload = {"current_price": round(new_price, 2), "change_rate": chg, "updated_at": datetime.now(timezone.utc).isoformat()}
+                      payload = {
+                          "current_price": round(new_price, 2),
+                          "change_rate": chg,
+                          "updated_at": datetime.now(timezone.utc).isoformat()
+                      }
                   else:
                       new_int = round(new_price)
                       if new_int == round(old_price):
-                          print(f"Skipped {item['name']}: unchanged ({new_int})")
+                          print(f"Unchanged {item['name']} ({ticker}): {new_int}")
                           continue
                       chg = round(((new_int - old_price) / old_price) * 100, 2) if old_price > 0 else 0
-                      payload = {"prev_close": old_price, "current_price": new_int, "change_rate": chg, "updated_at": datetime.now(timezone.utc).isoformat()}
+                      payload = {
+                          "prev_close": old_price,
+                          "current_price": new_int,
+                          "change_rate": chg,
+                          "updated_at": datetime.now(timezone.utc).isoformat()
+                      }
 
                   patch_req = urllib.request.Request(
                       f"{url_base}/rest/v1/assets?ticker=eq.{urllib.parse.quote(ticker)}",
@@ -92,8 +118,13 @@ jobs:
                       headers=headers,
                       method="PATCH"
                   )
-                  urllib.request.urlopen(patch_req, timeout=10)
-                  print(f"Updated {item['name']}: {old_price} -> {new_price} ({chg}%)")
+                  with urllib.request.urlopen(patch_req, timeout=10) as p_res:
+                      updated_rows = json.loads(p_res.read().decode("utf-8"))
+                      if updated_rows:
+                          updated_cnt += 1
+                          print(f"Updated {item['name']} ({ticker}): {old_price} -> {new_price} ({chg}%)")
               except Exception as err:
-                  print(f"Failed {item['name']}: {err}")
+                  print(f"Failed {item['name']} ({ticker}): {err}")
+
+          print(f"Done. Total updated: {updated_cnt}/{len(assets)}")
           EOF
