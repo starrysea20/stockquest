@@ -1,0 +1,107 @@
+name: Update Daily KOSPI Closing Prices
+
+on:
+  schedule:
+    # 매일 오전 9시 (한국시간 KST = UTC 00:00) 전일 종가 자동 반영
+    - cron: '0 0 * * *'
+  workflow_dispatch: # GitHub Actions 탭에서 수동 즉시 실행 버튼 활성화
+
+jobs:
+  update-prices:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch previous day KOSPI closing prices and update Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          python3 - << 'EOF'
+          import os, json, urllib.request, urllib.parse
+          from datetime import datetime, timezone
+
+          url_base = os.environ["SUPABASE_URL"].rstrip("/")
+          sb_key = os.environ["SUPABASE_KEY"]
+
+          sb_headers = {
+              "apikey": sb_key,
+              "Authorization": f"Bearer {sb_key}",
+              "Content-Type": "application/json",
+              "Prefer": "return=minimal"
+          }
+
+          req = urllib.request.Request(
+              f"{url_base}/rest/v1/assets?select=ticker,name,asset_type,yahoo_symbol,current_price,prev_close",
+              headers=sb_headers
+          )
+          with urllib.request.urlopen(req, timeout=15) as res:
+              assets = json.loads(res.read().decode("utf-8"))
+
+          def fetch_price(asset):
+              ticker = asset["ticker"]
+              atype = asset["asset_type"]
+              ysym = urllib.parse.quote(asset["yahoo_symbol"])
+              ua = {"User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/126.0 Mobile Safari/537.36"}
+
+              # 1순위: 네이버 증권 모바일 API (전일 장 마감 종가)
+              try:
+                  if atype == "index" and ticker == "KOSPI":
+                      n_url = "https://m.stock.naver.com/api/index/KOSPI/basic"
+                  else:
+                      n_url = f"https://m.stock.naver.com/api/stock/{ticker}/basic"
+                  n_req = urllib.request.Request(n_url, headers=ua)
+                  with urllib.request.urlopen(n_req, timeout=10) as n_res:
+                      n_data = json.loads(n_res.read().decode("utf-8"))
+                      raw_p = n_data.get("closePrice") or n_data.get("stockEndPrice")
+                      if raw_p:
+                          return float(str(raw_p).replace(",", ""))
+              except Exception as e:
+                  print(f"[Naver fallback] {ticker}: {e}")
+
+              # 2순위: Yahoo Finance v8 차트 API
+              y_url = f"https://query1.finance.yahoo.com/v8/finance/chart/{ysym}?range=5d&interval=1d"
+              y_req = urllib.request.Request(y_url, headers=ua)
+              with urllib.request.urlopen(y_req, timeout=10) as y_res:
+                  y_data = json.loads(y_res.read().decode("utf-8"))
+                  meta = y_data["chart"]["result"][0]["meta"]
+                  return float(meta["regularMarketPrice"])
+
+          for item in assets:
+              ticker = item["ticker"]
+              try:
+                  new_price = fetch_price(item)
+                  old_price = float(item["current_price"])
+
+                  if item["asset_type"] == "index":
+                      # 코스피 지수는 게임 시작 기준선(prev_close) 대비 누적 수익률 계산
+                      base_price = float(item["prev_close"]) if float(item["prev_close"]) > 0 else old_price
+                      chg_rate = round(((new_price - base_price) / base_price) * 100, 2)
+                      payload = {
+                          "current_price": round(new_price, 2),
+                          "change_rate": chg_rate,
+                          "updated_at": datetime.now(timezone.utc).isoformat()
+                      }
+                  else:
+                      # 개별 종목·ETF: 주말·공휴일(가격 변동 없음)에는 직전 거래일 등락률 보존
+                      new_int = round(new_price)
+                      if new_int == round(old_price):
+                          print(f"Skipped {item['name']} ({ticker}): market closed / unchanged ({new_int})")
+                          continue
+                      chg_rate = round(((new_int - old_price) / old_price) * 100, 2) if old_price > 0 else 0
+                      payload = {
+                          "prev_close": old_price,
+                          "current_price": new_int,
+                          "change_rate": chg_rate,
+                          "updated_at": datetime.now(timezone.utc).isoformat()
+                      }
+
+                  patch_req = urllib.request.Request(
+                      f"{url_base}/rest/v1/assets?ticker=eq.{urllib.parse.quote(ticker)}",
+                      data=json.dumps(payload).encode("utf-8"),
+                      headers=sb_headers,
+                      method="PATCH"
+                  )
+                  urllib.request.urlopen(patch_req, timeout=10)
+                  print(f"Updated {item['name']} ({ticker}): {old_price} -> {new_price} ({chg_rate}%)")
+              except Exception as err:
+                  print(f"Failed {item['name']} ({ticker}): {err}")
+          EOF
