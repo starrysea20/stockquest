@@ -2,7 +2,7 @@ name: Update Daily KOSPI Closing Prices
 
 on:
   schedule:
-    # 매일 오전 9시 (한국시간 KST = UTC 00:00) 전일 종가 자동 반영
+    #  매일 오전 9시 (한국시간 KST = UTC 00:00) 전일 종가 자동 반영
     - cron: '0 0 * * *'
   workflow_dispatch: # GitHub Actions 탭에서 수동 즉시 실행 버튼 활성화
 
