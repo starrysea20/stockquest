@@ -59,9 +59,6 @@
   </div>
 
   <script>
-    // ==========================================
-    // 1. Supabase 연결 설정
-    // ==========================================
     const SUPABASE_URL = 'https://whzzzrvrxocqpinskmnf.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_D-L3M_R9x8jLG2XUslCLLA_z6mT9yjf';
 
@@ -70,9 +67,6 @@
       auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
     });
 
-    // ==========================================
-    // 2. 구름이(Gureumi) 3D 클레이 스타일 SVG 일러스트
-    // ==========================================
     function gureumiSVG(variant = 'coin', size = 64) {
       const badge = variant === 'detective'
         ? `<circle cx="76" cy="74" r="14" fill="#E0F2FE" stroke="#3A2214" stroke-width="4"/><line x1="86" y1="84" x2="96" y2="94" stroke="#3A2214" stroke-width="5" stroke-linecap="round"/>`
@@ -102,9 +96,6 @@
       </svg>`;
     }
 
-    // ==========================================
-    // 3. 주간 투자 명언 13선 & 기본 커리큘럼 샘플
-    // ==========================================
     const WEEKLY_QUOTES = [
       { author: "워런 버핏", quote: "제1원칙: 절대 돈을 잃지 마라. 제2원칙: 제1원칙을 절대 잊지 마라.", tip: "큰 손실을 피하는 분산투자와 현금 관리가 수익보다 먼저예요." },
       { author: "워런 버핏", quote: "10년 동안 보유할 주식이 아니라면 단 10분도 보유하지 마라.", tip: "단기 등락이 아니라 좋은 회사의 성장을 믿고 동업하세요." },
@@ -118,7 +109,7 @@
       { author: "앙드레 코스톨라니", quote: "주식은 주인과 함께 산책하는 강아지 구름이와 같다.", tip: "앞뒤로 뛰어다녀도 결국 주인(기업 실적)의 걸음을 따라갑니다." },
       { author: "필립 피셔", quote: "훌륭한 기업을 적정 가격에 샀다면 팔아야 할 시점은 거의 오지 않는다.", tip: "꾸준히 이익을 늘리는 우량 기업은 복리의 마법을 만들어 줍니다." },
       { author: "레이 달리오", quote: "서로 다르게 움직이는 자산을 나누어 담는 것이 투자의 성배다.", tip: "반도체·자동차·금융·배터리 등 여러 산업으로 바구니를 나누세요." },
-      { author: "워런 버핏", quote: "오늘 누군가가 그늘에 앉아 쉴 수 있는 이유는 오래전 누군가 나무를 심었기 때문이다.", tip: "중학생 시절부터 익힌 올바른 투자 습관이 평생의 든든한 나무가 됩니다." }
+      { author: "워런 버핏", quote: "오늘 누군가가 그늘에 앉아 쉴 수 있는 이유는 오래전 누군가 나무를 심었기 때문이다.", tip: "어릴 때부터 익힌 올바른 투자 습관이 평생의 든든한 나무가 됩니다." }
     ];
 
     const DEFAULT_CURRICULUM = {
@@ -256,9 +247,6 @@
       ]
     };
 
-    // ==========================================
-    // 4. 앱 상태 관리
-    // ==========================================
     const state = {
       session: null,
       profile: null,
@@ -271,15 +259,15 @@
       settlements: [],
       curriculum: JSON.parse(JSON.stringify(DEFAULT_CURRICULUM)),
       tab: 'home',
-      authMode: 'child', // 'child' | 'parent_login' | 'parent_signup'
+      authMode: 'child',
       activeDiff: 'beginner',
       selectedWeek: 1,
       cardIdx: 0,
       quizAnswers: {},
       quizSubmitted: false,
-      tradeModal: null, // { asset, side }
+      tradeModal: null,
       parentModal: false,
-      parentTab: 'children', // 'children' | 'settlements' | 'curriculum'
+      parentTab: 'children',
       adminDiff: 'beginner',
       loading: false,
       toast: null
@@ -291,7 +279,7 @@
       setTimeout(() => {
         state.toast = null;
         render();
-      }, 3200);
+      }, 3600);
     }
 
     function fmtWon(n) {
@@ -301,9 +289,6 @@
       return Math.round(Number(n || 0)).toLocaleString('ko-KR') + ' P';
     }
 
-    // ==========================================
-    // 5. 데이터 로드 및 계산 헬퍼
-    // ==========================================
     async function loadAllData() {
       const { data: { session } } = await sb.auth.getSession();
       state.session = session;
@@ -312,23 +297,37 @@
         return;
       }
 
-      // 프로필 조회
       let { data: prof } = await sb.from('profiles').select('*').eq('id', session.user.id).maybeSingle();
       if (!prof) {
-        // 부모 가입 직후 프로필이 아직 없다면 자동 생성
         const meta = session.user.user_metadata || {};
-        await sb.rpc('create_family_and_parent', {
+        const { error: rpcErr } = await sb.rpc('create_family_and_parent', {
           p_family_name: meta.family_name || '우리 가족',
           p_display_name: meta.display_name || '부모님'
         });
-        const res = await sb.from('profiles').select('*').eq('id', session.user.id).single();
+        if (rpcErr) {
+          await sb.auth.signOut();
+          state.session = null;
+          showToast('DB 함수 설정이 필요합니다: ' + rpcErr.message, true);
+          render();
+          return;
+        }
+        const res = await sb.from('profiles').select('*').eq('id', session.user.id).maybeSingle();
         prof = res.data;
       }
+
+      if (!prof) {
+        await sb.auth.signOut();
+        state.session = null;
+        showToast('프로필 생성 확인 중 오류가 발생했습니다. 다시 로그인해 주세요.', true);
+        render();
+        return;
+      }
+
       state.profile = prof;
       state.activeDiff = prof.difficulty || 'beginner';
 
       const [famRes, allProfRes, assetsRes, holdRes, txRes, questRes, setRes, curRes] = await Promise.all([
-        sb.from('families').select('*').eq('id', prof.family_id).single(),
+        sb.from('families').select('*').eq('id', prof.family_id).maybeSingle(),
         sb.from('profiles').select('*').eq('family_id', prof.family_id),
         sb.from('assets').select('*').order('ticker'),
         sb.from('holdings').select('*').eq('family_id', prof.family_id),
@@ -402,9 +401,6 @@
       };
     }
 
-    // ==========================================
-    // 6. 인증 및 게임 액션 핸들러
-    // ==========================================
     async function handleAuthSubmit(e) {
       e.preventDefault();
       const fd = new FormData(e.target);
@@ -431,17 +427,33 @@
           const displayName = fd.get('displayName').trim() || '부모님';
           if (password.length < 6) throw new Error('비밀번호는 6자 이상 입력해주세요.');
 
-          const { data, error } = await sb.auth.signUp({
+          const { error } = await sb.auth.signUp({
             email, password,
             options: { data: { family_name: familyName, display_name: displayName } }
           });
-          if (error) throw error;
-          if (data.user) {
-            await sb.rpc('create_family_and_parent', { p_family_name: familyName, p_display_name: displayName });
+
+          if (error) {
+            if (error.message && error.message.toLowerCase().includes('already registered')) {
+              const signInRes = await sb.auth.signInWithPassword({ email, password });
+              if (signInRes.error) {
+                throw new Error('이미 등록된 이메일입니다. [부모 로그인] 탭에서 로그인해 주세요.');
+              }
+            } else {
+              throw error;
+            }
           }
+
+          const { error: rpcErr } = await sb.rpc('create_family_and_parent', {
+            p_family_name: familyName,
+            p_display_name: displayName
+          });
+          if (rpcErr) throw new Error('DB 함수 오류: ' + rpcErr.message);
         }
+
         await loadAllData();
-        showToast('구름이와 함께하는 스톡퀘스트에 오신 걸 환영해요!');
+        if (state.profile) {
+          showToast('구름이와 함께하는 스톡퀘스트에 오신 걸 환영해요!');
+        }
       } catch (err) {
         showToast(err.message || '로그인 중 오류가 발생했습니다.', true);
       } finally {
@@ -528,7 +540,6 @@
       showToast('오답노트가 저장되었습니다!');
     }
 
-    // 부모님 관리실 기능
     async function createChildAccount(e) {
       e.preventDefault();
       const fd = new FormData(e.target);
@@ -614,9 +625,6 @@
       }
     }
 
-    // ==========================================
-    // 7. 화면 렌더링 (UI)
-    // ==========================================
     function renderAuth() {
       return `
       <div class="flex-1 flex flex-col justify-between p-6">
@@ -707,7 +715,6 @@
 
       return `
       <div class="p-4 space-y-4 pb-24">
-        <!-- 주간 구름이 투자 명언 카드 -->
         <div class="clay-card p-4 bg-gradient-to-r from-[#FFFDF9] to-[#FFF4E0]">
           <div class="flex items-start gap-3">
             ${gureumiSVG('detective', 56)}
@@ -722,7 +729,6 @@
           </div>
         </div>
 
-        <!-- 자산 히어로 카드 -->
         <div class="clay-hero p-5">
           <div class="flex items-center justify-between mb-3">
             <div>
@@ -753,7 +759,6 @@
           </div>
         </div>
 
-        <!-- 이번 주 진행 상태 배너 -->
         <div class="clay-card p-4 flex items-center justify-between">
           <div>
             <span class="text-xs font-bold text-[#F4801A]">STEP 1 · ${curWeek}주차 미션</span>
@@ -765,7 +770,6 @@
           </button>
         </div>
 
-        <!-- 가족 수익률 비교 차트 -->
         ${children.length > 0 ? `
         <div class="clay-card p-4">
           <h3 class="font-black text-sm text-[#3A2214] mb-3">우리 가족 수익률 vs 코스피 비교</h3>
@@ -797,7 +801,7 @@
         </div>` : `
         <div class="clay-card p-4 text-center bg-[#FFF8EB]">
           <p class="text-xs font-bold text-[#7C5841]">아직 등록된 자녀 계정이 없어요!</p>
-          <p class="text-xs text-[#9C7A63] mt-1">우측 상단 <strong>🔒 부모님 관리실</strong>에서 자녀 아이디와 비밀번호를 만들어 주세요.</p>
+          <p class="text-xs text-[#9C7A63] mt-1">우측 상단 <strong>🔒 관리실</strong>에서 가족코드를 확인하고 자녀 계정을 만들어 주세요.</p>
         </div>`}
       </div>`;
     }
@@ -810,7 +814,6 @@
 
       return `
       <div class="p-4 space-y-4 pb-24">
-        <!-- 난이도 선택 -->
         <div class="clay-card p-3">
           <div class="grid grid-cols-3 gap-1.5 bg-[#F3E8D6] p-1 rounded-xl text-xs font-black">
             <button onclick="state.activeDiff='beginner';state.cardIdx=0;state.quizAnswers={};state.quizSubmitted=false;render()" class="py-2 rounded-lg ${state.activeDiff==='beginner'?'bg-[#F4801A] text-white shadow':'text-[#7C5841]'}">초급 (중학생)</button>
@@ -828,7 +831,6 @@
           </div>
         </div>
 
-        <!-- 카드뉴스 리더 -->
         <div class="clay-card p-5">
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-black text-[#F4801A]">${weekObj.week}주차 학습 카드 (${state.cardIdx + 1}/${weekObj.cards.length})</span>
@@ -844,7 +846,6 @@
           </div>
         </div>
 
-        <!-- 통과 퀴즈 -->
         <div class="clay-card p-5 space-y-4">
           <div class="flex items-center gap-2">
             ${gureumiSVG('detective', 44)}
@@ -952,7 +953,6 @@
 
       return `
       <div class="p-4 space-y-4 pb-24">
-        <!-- 월간 용돈 정산서 -->
         <div class="clay-card p-5 bg-gradient-to-b from-[#FFFDF9] to-[#FFF6E5]">
           <div class="flex items-center justify-between mb-3">
             <div>
@@ -995,7 +995,6 @@
           </form>` : ''}
         </div>
 
-        <!-- 매매 투자 일지 -->
         <div class="clay-card p-4">
           <h3 class="font-black text-sm text-[#3A2214] mb-3">나의 매매 이유 & 투자 일지 (${myTxs.length}건)</h3>
           ${myTxs.length === 0 ? `<p class="text-xs text-[#9C7A63] text-center py-4">아직 체결된 매매 기록이 없습니다.</p>` : `
@@ -1083,7 +1082,7 @@
         <div class="clay-card w-full max-w-md max-h-[90vh] overflow-y-auto p-5 bg-[#FDF7ED]">
           <div class="flex justify-between items-center pb-3 border-b border-[#E6D3B8]">
             <div>
-              <span class="text-[11px] font-black text-[#F4801A]">우리 가정 고유 코드: ${state.family?.family_code}</span>
+              <span class="text-[11px] font-black text-[#F4801A]">우리 가정 고유 코드: ${state.family?.family_code || ''}</span>
               <h3 class="font-black text-lg">🔒 부모님 통합 관리실</h3>
             </div>
             <button onclick="state.parentModal=false;render()" class="px-3 py-1 rounded-xl bg-[#F3E8D6] text-xs font-black">닫기</button>
@@ -1105,7 +1104,7 @@
             <div class="p-3.5 rounded-2xl bg-white border border-[#E6D3B8]">
               <p class="font-black text-sm mb-1">📋 자녀 로그인 안내 정보</p>
               <p class="text-[#7C5841]">자녀 스마트폰에서 접속 후 아래 가족코드와 생성한 아이디·비밀번호로 로그인하세요.</p>
-              <div class="mt-2 p-2.5 rounded-xl bg-[#FFF8EB] font-black text-center text-base text-[#F4801A]">가족코드: ${state.family?.family_code}</div>
+              <div class="mt-2 p-2.5 rounded-xl bg-[#FFF8EB] font-black text-center text-base text-[#F4801A]">가족코드: ${state.family?.family_code || ''}</div>
             </div>
 
             <form onsubmit="createChildAccount(event)" class="p-3.5 rounded-2xl bg-white border border-[#E6D3B8] space-y-2.5">
@@ -1205,7 +1204,6 @@
 
       root.innerHTML = `
         ${toastHtml}
-        <!-- 상단 헤더 -->
         <header class="sticky top-0 z-30 bg-[#FDF7ED]/95 backdrop-blur px-4 py-3 border-b border-[#F0E2CE] flex items-center justify-between">
           <div class="flex items-center gap-2">
             ${gureumiSVG('coin', 34)}
@@ -1220,10 +1218,8 @@
           </div>
         </header>
 
-        <!-- 메인 콘텐츠 -->
         <main class="flex-1">${content}</main>
 
-        <!-- 하단 5탭 내비게이션 -->
         <nav class="fixed bottom-0 w-full max-w-md bg-[#FFFDF9] border-t-2 border-[#F0E2CE] grid grid-cols-5 py-2 px-1 text-[11px] font-black z-30">
           <button onclick="state.tab='home';render()" class="flex flex-col items-center gap-0.5 py-1 rounded-xl ${state.tab==='home'?'text-[#F4801A] bg-[#FFF8EB]':'text-[#9C7A63]'}">
             <span>🏠</span><span>홈</span>
