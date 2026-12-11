@@ -8,46 +8,14 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
   <style>
-    body {
-      font-family: 'Noto Sans KR', sans-serif;
-      background-color: #FDF7ED;
-      color: #3A2214;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .clay-card {
-      background: #FFFDF9;
-      border: 2px solid #F0E2CE;
-      box-shadow: 0 6px 0 #E6D3B8, 0 10px 20px rgba(58, 34, 20, 0.06);
-      border-radius: 24px;
-    }
-    .clay-hero {
-      background: linear-gradient(145deg, #4A2C1A 0%, #2E1A0E 100%);
-      color: #FFFDF9;
-      box-shadow: 0 8px 0 #1F1108, 0 14px 24px rgba(46, 26, 14, 0.22);
-      border-radius: 26px;
-    }
-    .clay-btn-orange {
-      background: linear-gradient(180deg, #FF9933 0%, #F4801A 100%);
-      color: #FFFFFF;
-      box-shadow: 0 4px 0 #C45D06;
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
-    }
-    .clay-btn-orange:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #C45D06;
-    }
-    .clay-btn-brown {
-      background: #3A2214;
-      color: #FFFDF9;
-      box-shadow: 0 4px 0 #1F1108;
-      transition: transform 0.1s ease;
-    }
-    .clay-btn-brown:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #1F1108;
-    }
+    body { font-family: 'Noto Sans KR', sans-serif; background-color: #FDF7ED; color: #3A2214; -webkit-tap-highlight-color: transparent; }
+    .clay-card { background: #FFFDF9; border: 2px solid #F0E2CE; box-shadow: 0 6px 0 #E6D3B8, 0 10px 20px rgba(58,34,20,0.06); border-radius: 24px; }
+    .clay-hero { background: linear-gradient(145deg, #4A2C1A 0%, #2E1A0E 100%); color: #FFFDF9; box-shadow: 0 8px 0 #1F1108, 0 14px 24px rgba(46,26,14,0.22); border-radius: 26px; }
+    .clay-btn-orange { background: linear-gradient(180deg, #FF9933 0%, #F4801A 100%); color: #FFF; box-shadow: 0 4px 0 #C45D06; transition: transform 0.1s; }
+    .clay-btn-orange:active { transform: translateY(3px); box-shadow: 0 1px 0 #C45D06; }
+    .clay-btn-brown { background: #3A2214; color: #FFFDF9; box-shadow: 0 4px 0 #1F1108; transition: transform 0.1s; }
+    .clay-btn-brown:active { transform: translateY(3px); box-shadow: 0 1px 0 #1F1108; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="min-h-screen flex justify-center bg-[#F5EBDC]">
@@ -73,23 +41,17 @@
         : variant === 'celebrate'
         ? `<polygon points="78,56 96,64 78,72" fill="#F4801A"/><line x1="78" y1="54" x2="78" y2="92" stroke="#3A2214" stroke-width="4" stroke-linecap="round"/>`
         : `<circle cx="78" cy="76" r="15" fill="#FFB81C" stroke="#D97706" stroke-width="3"/><text x="78" y="81" text-anchor="middle" font-size="15" font-weight="900" fill="#3A2214">₩</text>`;
-
-      return `
-      <svg width="${size}" height="${size}" viewBox="0 0 104 104" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
+      return `<svg width="${size}" height="${size}" viewBox="0 0 104 104" fill="none" class="shrink-0">
         <ellipse cx="22" cy="48" rx="13" ry="18" transform="rotate(-18 22 48)" fill="#F3E8D6" stroke="#3A2214" stroke-width="3.5"/>
         <ellipse cx="82" cy="48" rx="13" ry="18" transform="rotate(18 82 48)" fill="#F3E8D6" stroke="#3A2214" stroke-width="3.5"/>
-        <circle cx="38" cy="24" r="12" fill="#FFFDF9"/>
-        <circle cx="52" cy="20" r="14" fill="#FFFDF9"/>
-        <circle cx="66" cy="24" r="12" fill="#FFFDF9"/>
-        <circle cx="28" cy="36" r="12" fill="#FFFDF9"/>
-        <circle cx="76" cy="36" r="12" fill="#FFFDF9"/>
+        <circle cx="38" cy="24" r="12" fill="#FFFDF9"/><circle cx="52" cy="20" r="14" fill="#FFFDF9"/><circle cx="66" cy="24" r="12" fill="#FFFDF9"/>
+        <circle cx="28" cy="36" r="12" fill="#FFFDF9"/><circle cx="76" cy="36" r="12" fill="#FFFDF9"/>
         <ellipse cx="52" cy="52" rx="30" ry="27" fill="#FFFDF9" stroke="#3A2214" stroke-width="3.5"/>
         <path d="M36 47 C38 42, 44 42, 46 47" stroke="#3A2214" stroke-width="3.5" stroke-linecap="round"/>
         <path d="M58 47 C60 42, 66 42, 68 47" stroke="#3A2214" stroke-width="3.5" stroke-linecap="round"/>
         <ellipse cx="52" cy="54" rx="4.5" ry="3.5" fill="#3A2214"/>
         <path d="M42 60 Q52 70 62 60" stroke="#3A2214" stroke-width="3.2" stroke-linecap="round" fill="#FB7185"/>
-        <circle cx="35" cy="56" r="4" fill="#FDA4AF" opacity="0.75"/>
-        <circle cx="69" cy="56" r="4" fill="#FDA4AF" opacity="0.75"/>
+        <circle cx="35" cy="56" r="4" fill="#FDA4AF" opacity="0.75"/><circle cx="69" cy="56" r="4" fill="#FDA4AF" opacity="0.75"/>
         <path d="M34 76 Q52 83 70 76" stroke="#EF4444" stroke-width="6" stroke-linecap="round"/>
         <circle cx="52" cy="83" r="6" fill="#FFB81C" stroke="#3A2214" stroke-width="2.5"/>
         ${badge}
@@ -117,28 +79,28 @@
         {
           week: 1, title: "주식은 회사의 조각 케이크",
           cards: [
-            "구름이가 인기 간식 가게를 차리려는데 1억 원이 필요해요. 혼자 돈이 부족해 친구 9명과 1,000만 원씩 모아 회사를 세우고 '너는 이 회사의 10% 주인이야'라는 증서를 나눴어요. 이 증서가 바로 '주식'입니다.",
-            "가게가 대박이 나서 회사 가치가 2억 원이 되면 내 10% 지분도 2,000만 원으로 커집니다. 반대로 손님이 줄어 회사 가치가 5,000만 원이 되면 내 지분도 500만 원으로 줄어들어요.",
-            "삼성전자, 현대차, NAVER 주식을 사는 것도 똑같아요. 화면 속 숫자를 사는 게 아니라 그 회사의 작은 동업자(주주)가 되어 성장을 함께 나누는 것입니다."
+            "구름이가 인기 간식 가게를 차리려는데 1억 원이 필요해요. 친구 9명과 1,000만 원씩 모아 회사를 세우고 '너는 이 회사의 10% 주인이야'라는 증서를 나눴어요. 이것이 바로 '주식'입니다.",
+            "회사 가치가 2억 원이 되면 내 10% 지분도 2,000만 원으로 커지고, 반대로 회사 가치가 줄면 내 지분 가치도 함께 줄어듭니다.",
+            "삼성전자·현대차 주식을 사는 것도 화면 속 숫자를 사는 게 아니라 그 회사의 작은 동업자(주주)가 되는 것입니다."
           ],
           quiz: [
-            { q: "주식을 단 1주만 사더라도 그 회사의 주주(동업자)가 된다.", options: ["O (그렇다)", "X (아니다)"], answer: 0, hint: "주식의 수량이 적어도 지분을 가진 주인이라는 점은 같아요.", explanation: "1주만 보유해도 정식 주주가 됩니다." },
-            { q: "내가 지분 10%를 가진 회사의 전체 가치가 1억 원에서 1억 5,000만 원으로 올랐다면 내 지분 가치는?", options: ["1,000만 원", "1,500만 원", "2,000만 원"], answer: 1, hint: "1억 5,000만 원의 10%를 계산해 보세요.", explanation: "회사 가치가 1.5배 커졌으므로 내 지분도 1,500만 원이 됩니다." },
-            { q: "주식 투자의 본질에 가장 잘 맞는 생각은?", options: ["어제 올랐으니 무조건 산다", "성장할 좋은 기업을 골라 동업자로 함께한다", "하루 수십 번 단타를 친다"], answer: 1, hint: "회사의 조각 케이크라는 비유를 떠올려 보세요.", explanation: "기업의 가치를 보고 동업자 마음으로 투자해야 합니다." }
+            { q: "주식을 단 1주만 사더라도 그 회사의 주주(동업자)가 된다.", options: ["O (그렇다)", "X (아니다)"], answer: 0, hint: "수량이 적어도 지분을 가진 주인입니다.", explanation: "1주만 보유해도 정식 주주가 됩니다." },
+            { q: "지분 10%를 가진 회사 가치가 1억 원에서 1억 5,000만 원이 되면 내 지분 가치는?", options: ["1,000만 원", "1,500만 원", "2,000만 원"], answer: 1, hint: "1억 5,000만 원의 10%입니다.", explanation: "회사 가치가 1.5배 커져 내 지분도 1,500만 원이 됩니다." },
+            { q: "주식 투자의 본질에 가장 잘 맞는 생각은?", options: ["어제 올랐으니 무조건 산다", "성장할 좋은 기업을 골라 동업자로 함께한다", "하루 수십 번 단타를 친다"], answer: 1, hint: "동업자 마음가짐을 떠올려 보세요.", explanation: "기업 가치를 보고 동업자 마음으로 투자해야 합니다." }
           ],
-          mission: "거래소에서 평소 잘 아는 기업 3곳 이상을 골라 분산 매수하고 매매 이유 한 줄을 남겨보세요."
+          mission: "거래소에서 평소 잘 아는 기업 3곳 이상을 분산 매수하고 매매 이유 한 줄을 남겨보세요."
         },
         {
           week: 2, title: "주가가 비싸면 1등 회사일까?",
           cards: [
-            "1주에 80만 원 하는 A회사와 1주에 8만 원 하는 B회사가 있다면 무조건 A회사가 더 큰 회사일까요? 피자 한 판을 4조각으로 자르면 한 조각이 크고, 40조각으로 자르면 작아지는 것과 같아요.",
-            "회사의 진짜 전체 몸집을 알기 위해서는 '주가(1주 가격) × 발행주식수(총 조각 수)'를 계산해야 합니다. 이 값을 '시가총액'이라고 부릅니다.",
-            "삼성전자는 1주 가격이 상대적으로 낮아도 발행주식수가 훨씬 많아 대한민국 시가총액 1위 기업이 됩니다."
+            "1주에 80만 원 하는 A회사와 8만 원 하는 B회사 중 누가 더 큰 회사일까요? 피자를 4조각으로 자르느냐 40조각으로 자르느냐의 차이입니다.",
+            "회사의 진짜 전체 몸집은 '주가(1주 가격) × 발행주식수'로 계산하며, 이를 '시가총액'이라고 부릅니다.",
+            "삼성전자는 1주 가격이 낮아도 발행주식수가 훨씬 많아 대한민국 시가총액 1위 기업이 됩니다."
           ],
           quiz: [
-            { q: "1주 가격(주가)이 비싼 회사가 항상 1주 가격이 싼 회사보다 전체 기업 가치가 크다.", options: ["O (그렇다)", "X (아니다)"], answer: 1, hint: "발행주식수를 함께 곱해야 합니다.", explanation: "기업 전체 크기는 주가 × 발행주식수인 시가총액으로 비교합니다." },
-            { q: "A기업(주가 10만 원 · 100주)과 B기업(주가 2만 원 · 1,000주) 중 시가총액이 더 큰 곳은?", options: ["A기업", "B기업", "같다"], answer: 1, hint: "각각 주가 × 주식수를 곱해 보세요.", explanation: "A기업은 1,000만 원, B기업은 2,000만 원으로 B기업이 더 큽니다." },
-            { q: "한 기업의 전체 몸집(가치)을 나타내는 용어는?", options: ["거래량", "배당금", "시가총액"], answer: 2, hint: "시장 가격으로 계산한 총액이라는 뜻입니다.", explanation: "시가총액 = 현재 주가 × 전체 발행주식수입니다." }
+            { q: "1주 가격이 비싼 회사가 항상 1주 가격이 싼 회사보다 전체 기업 가치가 크다.", options: ["O (그렇다)", "X (아니다)"], answer: 1, hint: "발행주식수를 함께 곱해야 합니다.", explanation: "전체 크기는 주가 × 발행주식수인 시가총액으로 비교합니다." },
+            { q: "A기업(10만 원 · 100주)과 B기업(2만 원 · 1,000주) 중 시가총액이 더 큰 곳은?", options: ["A기업", "B기업", "같다"], answer: 1, hint: "주가 × 주식수를 각각 곱해 보세요.", explanation: "A기업 1,000만 원, B기업 2,000만 원으로 B기업이 더 큽니다." },
+            { q: "기업의 전체 몸집(가치)을 나타내는 용어는?", options: ["거래량", "배당금", "시가총액"], answer: 2, hint: "시장 가격으로 계산한 총액입니다.", explanation: "시가총액 = 현재 주가 × 발행주식수입니다." }
           ],
           mission: "삼성전자와 삼성바이오로직스의 1주 가격 차이를 거래소에서 확인해 보세요."
         },
@@ -146,56 +108,52 @@
           week: 3, title: "시장 전체를 한 번에 사는 법 (ETF)",
           cards: [
             "대한민국 대표 기업들의 종합 성적표가 바로 '코스피(KOSPI) 지수'입니다. 우리 반 전체 평균 점수와 같아요.",
-            "개별 기업 1곳만 고르면 악재가 터졌을 때 크게 손해를 볼 수 있습니다. 그렇다고 수백 개 주식을 다 살 수도 없죠.",
             "'KODEX 200' 같은 ETF를 1주 사면 대한민국 대표 우량기업 200개를 한 바구니에 담아 자동으로 분산투자하는 효과를 낼 수 있어요."
           ],
           quiz: [
-            { q: "코스피(KOSPI) 지수는 삼성전자 단 한 개 기업의 주가만 나타낸다.", options: ["O (그렇다)", "X (아니다)"], answer: 1, hint: "시장 전체 평균 성적표입니다.", explanation: "코스피는 상장 기업들의 종합 주가 지수입니다." },
-            { q: "KODEX 200에 투자하면 어떤 장점이 있나요?", options: ["대표 200개 기업에 자동 분산투자 효과", "주가가 절대 떨어지지 않음", "수수료가 면제됨"], answer: 0, hint: "우량 주식을 한 바구니에 담은 지수 ETF입니다.", explanation: "소액으로도 대표 기업 200곳에 분산투자할 수 있습니다." },
-            { q: "스톡퀘스트 월간 성과 보상의 평가 기준은?", options: ["무조건 100만 원 수익", "코스피 지수 수익률 대비 초과 성과(α)", "매주 10번 매매"], answer: 1, hint: "시장 평균(코스피)과 내 수익률의 차이를 봅니다.", explanation: "하락장에서도 코스피보다 덜 잃으면 높은 등급을 받습니다." }
+            { q: "코스피 지수는 삼성전자 단 한 개 기업의 주가만 나타낸다.", options: ["O (그렇다)", "X (아니다)"], answer: 1, hint: "시장 전체 종합 성적표입니다.", explanation: "코스피는 상장 기업들의 종합 주가 지수입니다." },
+            { q: "KODEX 200 투자의 가장 큰 장점은?", options: ["대표 200개 기업에 자동 분산투자", "주가가 절대 떨어지지 않음", "수수료 면제"], answer: 0, hint: "우량 주식을 한 바구니에 담은 지수 ETF입니다.", explanation: "소액으로도 대표 기업 200곳에 분산투자할 수 있습니다." },
+            { q: "스톡퀘스트 월간 성과 보상의 평가 기준은?", options: ["무조건 100만 원 수익", "코스피 지수 대비 초과 성과(α)", "매주 10번 매매"], answer: 1, hint: "시장 평균(코스피)과 내 수익률의 차이를 봅니다.", explanation: "하락장에서도 코스피보다 덜 잃으면 높은 등급을 받습니다." }
           ],
-          mission: "홈 화면에서 내 수익률과 코스피(KOSPI) 수익률 차이를 비교해 보세요."
+          mission: "홈 화면에서 내 수익률과 코스피 수익률 차이를 비교해 보세요."
         }
       ],
       intermediate: [
         {
-          week: 1, title: "기업의 건강검진표, 재무제표 3종 세트",
+          week: 1, title: "재무제표 3종 세트 이해하기",
           cards: [
-            "기업 분석의 출발점은 손익계산서, 재무상태표, 현금흐름표 세 가지 재무제표의 역할을 구분하는 것입니다.",
             "손익계산서는 일정 기간의 매출과 이익 흐름을, 재무상태표는 특정 시점의 자산·부채·자본 상태를 보여줍니다.",
             "현금흐름표는 장부 이익과 별개로 실제 현금 유출입을 추적해 흑자도산 위험을 걸러냅니다."
           ],
           quiz: [
-            { q: "재무상태표는 1년 동안의 매출과 비용 흐름을 기록한 기간 보고서이다.", options: ["O (그렇다)", "X (아니다)"], answer: 1, hint: "특정 결산일 시점의 스냅사진입니다.", explanation: "기간 성과는 손익계산서, 특정 시점 재산 상태는 재무상태표입니다." },
-            { q: "자산 500억 원, 부채 200억 원인 기업의 자기자본은?", options: ["200억 원", "300억 원", "700억 원"], answer: 1, hint: "자산 = 부채 + 자본 공식을 활용하세요.", explanation: "500억 원 - 200억 원 = 300억 원입니다." },
-            { q: "실제 통장에 현금이 들어오고 나간 내역을 확인하는 표는?", options: ["현금흐름표", "주주명부", "정관"], answer: 0, hint: "현금의 이동을 기록하는 표입니다.", explanation: "현금흐름표를 통해 영업현금 창출력을 검증합니다." }
+            { q: "재무상태표는 1년간의 매출과 비용 흐름을 기록한 기간 보고서이다.", options: ["O (그렇다)", "X (아니다)"], answer: 1, hint: "특정 결산일 시점의 재산 상태표입니다.", explanation: "기간 성과는 손익계산서, 시점 재산은 재무상태표입니다." },
+            { q: "자산 500억 원, 부채 200억 원인 기업의 자기자본은?", options: ["200억 원", "300억 원", "700억 원"], answer: 1, hint: "자산 - 부채 = 자본입니다.", explanation: "500억 - 200억 = 300억 원입니다." },
+            { q: "실제 통장에 현금이 들어오고 나간 내역을 확인하는 표는?", options: ["현금흐름표", "주주명부", "정관"], answer: 0, hint: "현금 이동을 기록하는 표입니다.", explanation: "현금흐름표로 영업현금 창출력을 검증합니다." }
           ],
-          mission: "관심 종목 1곳의 최근 연간 매출액과 영업이익을 확인해 일지에 적어보세요."
+          mission: "관심 종목 1곳의 연간 매출과 영업이익 추이를 확인해 일지에 적어보세요."
         },
         {
           week: 2, title: "PER과 PBR: 가치평가의 두 기둥",
           cards: [
-            "PER(주가수익비율 = 시가총액 ÷ 순이익)은 이익 대비 주가 수준을, PBR(주가순자산비율 = 시가총액 ÷ 자기자본)은 순자산 대비 주가를 보여줍니다.",
-            "성장주는 미래 이익 기대감으로 PER이 높고, 금융·완성차는 저PER·저PBR 구간에 머무는 경우가 많아 동일 업종 평균과 비교해야 합니다.",
-            "PBR = PER × ROE 관계가 성립하므로, 자본 효율성(ROE)이 높은 기업이 높은 PBR을 인정받습니다."
+            "PER(시가총액 ÷ 순이익)은 이익 대비 주가 수준을, PBR(시가총액 ÷ 자기자본)은 순자산 대비 주가를 보여줍니다.",
+            "업종별 성장률이 다르므로 반드시 동일 업종 평균 및 과거 밴드와 비교해야 합니다."
           ],
           quiz: [
-            { q: "업종이 다르더라도 무조건 PER 숫자가 가장 낮은 기업이 저평가 우량주다.", options: ["O (그렇다)", "X (아니다)"], answer: 1, hint: "산업별 성장률과 사이클이 다릅니다.", explanation: "반드시 동일 업종 평균 및 과거 밴드와 비교해야 합니다." },
-            { q: "주가 12만 원, 주당순이익(EPS) 8,000원인 기업의 PER은?", options: ["8배", "12배", "15배"], answer: 2, hint: "120,000 ÷ 8,000을 계산하세요.", explanation: "PER은 15배입니다." },
-            { q: "PBR이 1배 미만이라는 의미는?", options: ["시총이 장부상 순자산보다 낮다", "부채가 0원이다", "무조건 상장폐지된다"], answer: 0, hint: "시가총액 ÷ 자기자본 < 1 상태입니다.", explanation: "청산가치(순자산)보다 낮은 가격에 거래되고 있음을 뜻합니다." }
+            { q: "업종이 다르더라도 무조건 PER 숫자가 가장 낮은 기업이 저평가 우량주다.", options: ["O (그렇다)", "X (아니다)"], answer: 1, hint: "산업별 성장률과 사이클이 다릅니다.", explanation: "반드시 동일 업종 평균과 비교해야 합니다." },
+            { q: "주가 12만 원, 주당순이익(EPS) 8,000원인 기업의 PER은?", options: ["8배", "12배", "15배"], answer: 2, hint: "120,000 ÷ 8,000입니다.", explanation: "PER은 15배입니다." },
+            { q: "PBR이 1배 미만이라는 의미는?", options: ["시총이 장부상 순자산보다 낮다", "부채가 0원이다", "무조건 상장폐지된다"], answer: 0, hint: "시가총액 ÷ 자기자본 < 1 상태입니다.", explanation: "순자산 가치보다 낮은 가격에 거래되고 있음을 뜻합니다." }
           ],
-          mission: "KB금융과 NAVER의 PER·PBR 차이를 비교해 보고 이유를 적어보세요."
+          mission: "KB금융과 NAVER의 PER·PBR 차이를 비교해 이유를 적어보세요."
         },
         {
           week: 3, title: "알파(α)와 베타(β): 실력과 시장 운 구분",
           cards: [
-            "시장 전체(코스피) 흐름에 따라 얻는 수익이 '베타(β)', 종목 선택과 비중 조절로 만든 초과수익이 '알파(α)'입니다.",
-            "KODEX 200은 베타가 1.0인 시장 추종 자산이며, 반도체·성장주는 베타가 1보다 커 변동폭이 큽니다.",
+            "시장 전체(코스피) 흐름에 따라 얻는 수익이 베타(β), 종목 선택과 비중 조절로 만든 초과수익이 알파(α)입니다.",
             "하락장에서 현금 비중을 높여 코스피보다 덜 잃었다면 훌륭한 플러스 알파(+α)를 기록한 것입니다."
           ],
           quiz: [
             { q: "코스피가 -8% 하락할 때 내 계좌가 -3%였다면 알파(α)는 +5%p이다.", options: ["O (그렇다)", "X (아니다)"], answer: 0, hint: "-3% - (-8%) = +5%p입니다.", explanation: "벤치마크 대비 +5%p 초과 방어에 성공했습니다." },
-            { q: "베타(β)가 1.4인 주식의 특징은?", options: ["시장보다 변동성이 1.4배 크다", "연 1.4% 확정 이자를 준다", "코스피와 반대로 움직인다"], answer: 0, hint: "시장 민감도 계수입니다.", explanation: "상승장·하락장 모두 시장보다 1.4배 크게 움직입니다." },
+            { q: "베타(β)가 1.4인 주식의 특징은?", options: ["시장보다 변동성이 1.4배 크다", "연 1.4% 확정 이자를 준다", "코스피와 반대로 움직인다"], answer: 0, hint: "시장 민감도 계수입니다.", explanation: "시장보다 1.4배 크게 움직입니다." },
             { q: "KODEX 200을 중심에 두고 개별주를 섞는 전략의 목적은?", options: ["시장 수익률 확보와 초과수익 동시 추구", "수수료를 두 배로 내기 위해", "기업 공부를 안 하려고"], answer: 0, hint: "코어-새틀라이트 전략입니다.", explanation: "안정적 베타 위에 선별적 알파를 더하는 구조입니다." }
           ],
           mission: "일지·정산 탭에서 내 현재 알파(코스피 대비 격차)를 확인해 보세요."
@@ -205,44 +163,41 @@
         {
           week: 1, title: "ROIC와 WACC: 진짜 기업가치 창출의 조건",
           cards: [
-            "투하자본수익률(ROIC = 세후영업이익 ÷ 투하자본)이 가중평균자본비용(WACC)을 상회해야 경제적 부가가치(EVA)가 창출됩니다.",
-            "ROIC가 WACC에 못 미치는 기업이 부채를 늘려 외형만 키우면 성장할수록 주주 가치가 파괴됩니다.",
+            "투하자본수익률(ROIC)이 가중평균자본비용(WACC)을 상회해야 경제적 부가가치(EVA)가 창출됩니다.",
             "부채 레버리지로 부풀릴 수 있는 ROE와 달리 ROIC는 순수 영업 자산의 본원적 경쟁력을 측정합니다."
           ],
           quiz: [
-            { q: "ROIC가 WACC보다 낮은 기업은 매출을 공격적으로 늘릴수록 주주 가치가 커진다.", options: ["O (그렇다)", "X (아니다)"], answer: 1, hint: "자본 조달 비용보다 낮은 수익률로 확장하면 가치 파괴가 일어납니다.", explanation: "ROIC > WACC 스프레드가 확보되어야 성장이 가치를 만듭니다." },
-            { q: "세후영업이익(NOPAT) 600억 원, 투하자본 4,000억 원인 기업의 ROIC는?", options: ["6.7%", "15.0%", "24.0%"], answer: 1, hint: "600 ÷ 4,000 × 100입니다.", explanation: "ROIC는 15.0%입니다." },
-            { q: "ROE 대신 ROIC를 병행 검증해야 하는 핵심 이유는?", options: ["재무 레버리지 효과를 제거한 영업 본연의 자본 효율 측정", "배당세 면제 혜택 확인", "금융업에만 적용 가능해서"], answer: 0, hint: "부채 증가에 따른 ROE 착시를 걸러냅니다.", explanation: "ROIC는 이자발생부채와 자기자본을 합산한 투하자본 기준 지표입니다." }
+            { q: "ROIC가 WACC보다 낮은 기업은 매출을 늘릴수록 주주 가치가 커진다.", options: ["O (그렇다)", "X (아니다)"], answer: 1, hint: "자본 조달 비용보다 낮은 수익률로 확장하면 가치 파괴가 일어납니다.", explanation: "ROIC > WACC 스프레드가 확보되어야 성장이 가치를 만듭니다." },
+            { q: "세후영업이익 600억 원, 투하자본 4,000억 원인 기업의 ROIC는?", options: ["6.7%", "15.0%", "24.0%"], answer: 1, hint: "600 ÷ 4,000 × 100입니다.", explanation: "ROIC는 15.0%입니다." },
+            { q: "ROE 대신 ROIC를 병행 검증해야 하는 핵심 이유는?", options: ["재무 레버리지 효과를 제거한 영업 본연의 자본 효율 측정", "배당세 면제 확인", "금융업 전용 지표라서"], answer: 0, hint: "부채 증가에 따른 ROE 착시를 걸러냅니다.", explanation: "ROIC는 이자발생부채와 자기자본을 합산한 투하자본 기준입니다." }
           ],
           mission: "관심 기업 2곳의 영업이익과 투하자본 효율성 추이를 비교해 일지에 기록하세요."
         },
         {
           week: 2, title: "EV/EBITDA와 FCF 수익률 분석",
           cards: [
-            "EV(시가총액 + 총차입금 - 현금성자산)를 EBITDA로 나눈 EV/EBITDA는 자본구조와 감가상각비 차이를 보정한 가치 지표입니다.",
-            "반도체·배터리 등 장치산업은 대규모 설비투자(CAPEX)가 필수이므로 EBITDA와 함께 잉여현금흐름(FCF = OCF - CAPEX)을 반드시 검증해야 합니다.",
-            "FCF 수익률(FCF ÷ EV)이 높고 지속 가능한 기업이 실질적인 주주환원 여력을 보유합니다."
+            "EV(시총 + 총차입금 - 현금)를 EBITDA로 나눈 EV/EBITDA는 자본구조와 감가상각비 차이를 보정한 가치 지표입니다.",
+            "장치산업은 설비투자(CAPEX)가 필수이므로 잉여현금흐름(FCF = OCF - CAPEX)을 반드시 함께 검증해야 합니다."
           ],
           quiz: [
             { q: "기업가치(EV) 계산 시 보유 현금성자산은 시총과 총차입금 합계에서 차감한다.", options: ["O (그렇다)", "X (아니다)"], answer: 0, hint: "순차입금을 더해 실질 인수 가격을 산출합니다.", explanation: "보유 현금은 인수 즉시 활용 가능하므로 차감합니다." },
             { q: "시총 1조, 총차입금 3,000억, 현금 1,000억, EBITDA 2,000억 원인 기업의 EV/EBITDA는?", options: ["5.0배", "6.0배", "7.0배"], answer: 1, hint: "EV = 1조 2,000억 원입니다.", explanation: "1조 2,000억 ÷ 2,000억 = 6.0배입니다." },
-            { q: "장치산업에서 낮은 EV/EBITDA 외에 FCF를 꼭 봐야 하는 이유는?", options: ["EBITDA에는 필수 설비투자(CAPEX) 유출이 빠져 있어서", "EBITDA가 항상 매출보다 커서", "FCF가 적자여야 배당을 늘려서"], answer: 0, hint: "유지보수·증설 CAPEX 규모를 확인해야 합니다.", explanation: "CAPEX 부담이 과도하면 실제 주주 몫 현금(FCF)이 남지 않습니다." }
+            { q: "장치산업에서 낮은 EV/EBITDA 외에 FCF를 꼭 봐야 하는 이유는?", options: ["EBITDA에는 필수 설비투자(CAPEX) 유출이 빠져 있어서", "EBITDA가 매출보다 커서", "FCF가 적자여야 배당을 늘려서"], answer: 0, hint: "유지보수·증설 CAPEX 규모를 확인해야 합니다.", explanation: "CAPEX 부담이 과도하면 주주 몫 현금(FCF)이 남지 않습니다." }
           ],
           mission: "반도체 또는 자동차 섹터 내 두 기업의 EV/EBITDA 배수를 비교해 보세요."
         },
         {
-          week: 3, title: "자본배분(Capital Allocation)과 총주주환원율(TSR)",
+          week: 3, title: "자본배분(Capital Allocation)과 총주주환원율",
           cards: [
-            "경영진의 자본배분 역량은 잉여현금을 본업 재투자, 부채 상환, 현금배당, 자사주 소각 중 어디에 쓰느냐로 판가름 납니다.",
             "총주주환원율은 (현금배당 + 자사주 매입·소각) ÷ 지배주주 순이익으로 산출합니다.",
             "저평가(저PBR) 구간에서는 배당소득세 누수가 없는 자사주 매입 후 이익소각이 주당 가치 제고에 더욱 효과적입니다."
           ],
           quiz: [
-            { q: "내재가치 대비 저평가 구간에서는 자사주 매입 후 소각이 장기 주당 가치 제고에 매우 효과적이다.", options: ["O (그렇다)", "X (아니다)"], answer: 0, hint: "유통주식수가 줄어 EPS가 구조적으로 상승합니다.", explanation: "소각은 영구적으로 주식수를 줄여 주당 가치를 높입니다." },
+            { q: "내재가치 대비 저평가 구간에서는 자사주 매입 후 소각이 장기 주당 가치 제고에 효과적이다.", options: ["O (그렇다)", "X (아니다)"], answer: 0, hint: "유통주식수가 줄어 EPS가 상승합니다.", explanation: "소각은 영구적으로 주식수를 줄여 주당 가치를 높입니다." },
             { q: "지배주주 순이익 4조 원, 배당 1조 원, 자사주 소각 6,000억 원일 때 총주주환원율은?", options: ["25.0%", "40.0%", "60.0%"], answer: 1, hint: "1조 6,000억 ÷ 4조 × 100입니다.", explanation: "총주주환원율은 40.0%입니다." },
             { q: "자사주 매입 후 '소각'하지 않고 보유만 할 때의 리스크는?", options: ["향후 시장 재매각으로 유통주식수가 다시 늘어날 수 있음", "법인세가 2배 부과됨", "의결권이 영구 소멸됨"], answer: 0, hint: "금고주가 다시 풀릴 가능성입니다.", explanation: "이익소각 공시까지 확인해야 진정한 주주환원으로 인정됩니다." }
           ],
-          mission: "KB금융 또는 현대차의 최근 밸류업 공시 목표 총주주환원율을 일지에 정리해 보세요."
+          mission: "KB금융 또는 현대차의 최근 밸류업 공시 목표 총주주환원율을 정리해 보세요."
         }
       ]
     };
@@ -252,6 +207,7 @@
       profile: null,
       family: null,
       familyProfiles: [],
+      allFamilies: [],
       assets: [],
       holdings: [],
       transactions: [],
@@ -268,6 +224,8 @@
       tradeModal: null,
       parentModal: false,
       parentTab: 'children',
+      superModal: false,
+      superTab: 'curriculum',
       adminDiff: 'beginner',
       loading: false,
       toast: null
@@ -276,49 +234,29 @@
     function showToast(msg, isError = false) {
       state.toast = { msg, isError };
       render();
-      setTimeout(() => {
-        state.toast = null;
-        render();
-      }, 3600);
+      setTimeout(() => { state.toast = null; render(); }, 3500);
     }
 
-    function fmtWon(n) {
-      return Math.round(Number(n || 0)).toLocaleString('ko-KR') + '원';
-    }
-    function fmtPt(n) {
-      return Math.round(Number(n || 0)).toLocaleString('ko-KR') + ' P';
-    }
+    const fmtWon = n => Math.round(Number(n || 0)).toLocaleString('ko-KR') + '원';
+    const fmtPt = n => Math.round(Number(n || 0)).toLocaleString('ko-KR') + ' P';
 
     async function loadAllData() {
       const { data: { session } } = await sb.auth.getSession();
       state.session = session;
-      if (!session) {
-        render();
-        return;
-      }
+      if (!session) { render(); return; }
 
-      let { data: prof } = await sb.from('profiles').select('*').eq('id', session.user.id).maybeSingle();
-      if (!prof) {
-        const meta = session.user.user_metadata || {};
-        const { error: rpcErr } = await sb.rpc('create_family_and_parent', {
-          p_family_name: meta.family_name || '우리 가족',
-          p_display_name: meta.display_name || '부모님'
-        });
-        if (rpcErr) {
-          await sb.auth.signOut();
-          state.session = null;
-          showToast('DB 함수 설정이 필요합니다: ' + rpcErr.message, true);
-          render();
-          return;
-        }
+      // 트리거가 완료될 때까지 최대 3회 재시도 조회
+      let prof = null;
+      for (let i = 0; i < 3; i++) {
         const res = await sb.from('profiles').select('*').eq('id', session.user.id).maybeSingle();
-        prof = res.data;
+        if (res.data) { prof = res.data; break; }
+        await new Promise(r => setTimeout(r, 400));
       }
 
       if (!prof) {
         await sb.auth.signOut();
         state.session = null;
-        showToast('프로필 생성 확인 중 오류가 발생했습니다. 다시 로그인해 주세요.', true);
+        showToast('계정 초기화가 필요합니다. [새 가정 개설]로 다시 가입해 주세요.', true);
         render();
         return;
       }
@@ -326,31 +264,39 @@
       state.profile = prof;
       state.activeDiff = prof.difficulty || 'beginner';
 
-      const [famRes, allProfRes, assetsRes, holdRes, txRes, questRes, setRes, curRes] = await Promise.all([
-        sb.from('families').select('*').eq('id', prof.family_id).maybeSingle(),
+      const queries = [
+        sb.from('families').select('*').eq('id', prof.family_id).single(),
         sb.from('profiles').select('*').eq('family_id', prof.family_id),
         sb.from('assets').select('*').order('ticker'),
         sb.from('holdings').select('*').eq('family_id', prof.family_id),
         sb.from('transactions').select('*').eq('family_id', prof.family_id).order('executed_at', { ascending: false }),
         sb.from('quest_completions').select('*').eq('family_id', prof.family_id),
         sb.from('monthly_settlements').select('*').eq('family_id', prof.family_id),
-        sb.from('curriculum_family').select('*').eq('family_id', prof.family_id).maybeSingle()
-      ]);
+        sb.from('curriculum_global').select('*').eq('id', 'default').maybeSingle()
+      ];
+      if (prof.is_super_admin) {
+        queries.push(sb.from('families').select('*').order('created_at', { ascending: false }));
+      }
 
-      state.family = famRes.data;
-      state.familyProfiles = allProfRes.data || [];
-      state.assets = assetsRes.data || [];
-      state.holdings = holdRes.data || [];
-      state.transactions = txRes.data || [];
-      state.quests = questRes.data || [];
-      state.settlements = setRes.data || [];
+      const results = await Promise.all(queries);
+      state.family = results[0].data;
+      state.familyProfiles = results[1].data || [];
+      state.assets = results[2].data || [];
+      state.holdings = results[3].data || [];
+      state.transactions = results[4].data || [];
+      state.quests = results[5].data || [];
+      state.settlements = results[6].data || [];
+      const curGlobal = results[7].data;
+      if (prof.is_super_admin && results[8]) {
+        state.allFamilies = results[8].data || [];
+      }
+
       state.selectedWeek = state.family?.current_week || 1;
-
       const merged = JSON.parse(JSON.stringify(DEFAULT_CURRICULUM));
-      if (curRes.data?.data_json) {
+      if (curGlobal?.data_json) {
         ['beginner', 'intermediate', 'advanced'].forEach(d => {
-          if (Array.isArray(curRes.data.data_json[d]) && curRes.data.data_json[d].length > 0) {
-            merged[d] = curRes.data.data_json[d];
+          if (Array.isArray(curGlobal.data_json[d]) && curGlobal.data_json[d].length > 0) {
+            merged[d] = curGlobal.data_json[d];
           }
         });
       }
@@ -360,9 +306,7 @@
 
     function getUserStats(userId) {
       const p = state.familyProfiles.find(x => x.id === userId) || state.profile;
-      if (!p) return { cash: 10000000, stockVal: 0, total: 10000000, retPct: 0, kospiPct: 0, alpha: 0, grade: 'B', processReward: 0, perfReward: 0, mistakeBonus: 0, totalAllowance: 0, questsDone: 0 };
-
-      const cash = Number(p.cash_balance || 0);
+      const cash = Number(p?.cash_balance || 0);
       const userHolds = state.holdings.filter(h => h.user_id === userId);
       let stockVal = 0;
       userHolds.forEach(h => {
@@ -371,19 +315,16 @@
       });
       const total = cash + stockVal;
       const retPct = ((total - 10000000) / 10000000) * 100;
-
       const kospi = state.assets.find(a => a.ticker === 'KOSPI');
       const kospiPct = kospi ? Number(kospi.change_rate || 0) : 0;
       const alpha = retPct - kospiPct;
 
-      const userQuests = state.quests.filter(q => q.user_id === userId && q.passed);
-      const questsDone = userQuests.length;
-      const maxAllow = Number(p.max_monthly_allowance || 40000);
+      const questsDone = state.quests.filter(q => q.user_id === userId && q.passed).length;
+      const maxAllow = Number(p?.max_monthly_allowance || 40000);
       const halfMax = maxAllow / 2;
-
       const processReward = Math.min(4, questsDone) * (halfMax / 4);
-      let grade = 'C';
-      let perfRatio = 0;
+
+      let grade = 'C', perfRatio = 0;
       if (alpha >= 3) { grade = 'S'; perfRatio = 1.0; }
       else if (alpha >= 1) { grade = 'A'; perfRatio = 0.7; }
       else if (alpha >= -1) { grade = 'B'; perfRatio = 0.4; }
@@ -393,12 +334,7 @@
       const sett = state.settlements.find(s => s.user_id === userId && s.year_month === ym);
       const mistakeBonus = (grade === 'C' && sett?.mistake_note && sett.mistake_note.trim().length >= 5) ? Math.round(maxAllow * 0.1) : 0;
 
-      return {
-        cash, stockVal, total, retPct, kospiPct, alpha, grade,
-        processReward, perfReward, mistakeBonus,
-        totalAllowance: processReward + perfReward + mistakeBonus,
-        questsDone, settlement: sett
-      };
+      return { cash, stockVal, total, retPct, kospiPct, alpha, grade, processReward, perfReward, mistakeBonus, totalAllowance: processReward + perfReward + mistakeBonus, questsDone, settlement: sett };
     }
 
     async function handleAuthSubmit(e) {
@@ -406,19 +342,21 @@
       const fd = new FormData(e.target);
       state.loading = true;
       render();
-
       try {
         if (state.authMode === 'child') {
           const code = fd.get('familyCode').trim().toLowerCase();
           const loginId = fd.get('loginId').trim().toLowerCase();
           const password = fd.get('password');
-          const virtualEmail = `${loginId}@${code}.stockquest.local`;
-          const { error } = await sb.auth.signInWithPassword({ email: virtualEmail, password });
+          const { error } = await sb.auth.signInWithPassword({
+            email: `${loginId}@${code}.stockquest.local`,
+            password
+          });
           if (error) throw new Error('가족코드, 아이디 또는 비밀번호를 다시 확인해주세요.');
         } else if (state.authMode === 'parent_login') {
-          const email = fd.get('email').trim();
-          const password = fd.get('password');
-          const { error } = await sb.auth.signInWithPassword({ email, password });
+          const { error } = await sb.auth.signInWithPassword({
+            email: fd.get('email').trim(),
+            password: fd.get('password')
+          });
           if (error) throw new Error('이메일 또는 비밀번호가 올바르지 않습니다.');
         } else {
           const email = fd.get('email').trim();
@@ -428,32 +366,19 @@
           if (password.length < 6) throw new Error('비밀번호는 6자 이상 입력해주세요.');
 
           const { error } = await sb.auth.signUp({
-            email, password,
-            options: { data: { family_name: familyName, display_name: displayName } }
+            email,
+            password,
+            options: { data: { role: 'parent', family_name: familyName, display_name: displayName } }
           });
-
           if (error) {
-            if (error.message && error.message.toLowerCase().includes('already registered')) {
-              const signInRes = await sb.auth.signInWithPassword({ email, password });
-              if (signInRes.error) {
-                throw new Error('이미 등록된 이메일입니다. [부모 로그인] 탭에서 로그인해 주세요.');
-              }
-            } else {
-              throw error;
+            if (error.message?.toLowerCase().includes('already registered')) {
+              throw new Error('이미 가입된 이메일입니다. [부모 로그인] 탭에서 로그인해 주세요.');
             }
+            throw error;
           }
-
-          const { error: rpcErr } = await sb.rpc('create_family_and_parent', {
-            p_family_name: familyName,
-            p_display_name: displayName
-          });
-          if (rpcErr) throw new Error('DB 함수 오류: ' + rpcErr.message);
         }
-
         await loadAllData();
-        if (state.profile) {
-          showToast('구름이와 함께하는 스톡퀘스트에 오신 걸 환영해요!');
-        }
+        if (state.profile) showToast('구름이와 함께하는 스톡퀘스트에 오신 걸 환영해요!');
       } catch (err) {
         showToast(err.message || '로그인 중 오류가 발생했습니다.', true);
       } finally {
@@ -467,6 +392,7 @@
       state.session = null;
       state.profile = null;
       state.parentModal = false;
+      state.superModal = false;
       render();
     }
 
@@ -476,8 +402,7 @@
         if (Number(state.quizAnswers[idx]) === Number(item.answer)) score++;
       });
       state.quizSubmitted = true;
-      const passed = score >= 2;
-      if (passed) {
+      if (score >= 2) {
         const { error } = await sb.from('quest_completions').upsert({
           user_id: state.profile.id,
           family_id: state.family.id,
@@ -540,6 +465,7 @@
       showToast('오답노트가 저장되었습니다!');
     }
 
+    // 가정 부모 관리 기능
     async function createChildAccount(e) {
       e.preventDefault();
       const fd = new FormData(e.target);
@@ -557,28 +483,29 @@
       render();
       try {
         const virtualEmail = `${loginId}@${state.family.family_code.toLowerCase()}.stockquest.local`;
-        const { data: cData, error: cErr } = await childCreatorSb.auth.signUp({
+        const { error } = await childCreatorSb.auth.signUp({
           email: virtualEmail,
-          password: password
+          password,
+          options: {
+            data: {
+              role: 'child',
+              family_id: state.family.id,
+              login_id: loginId,
+              display_name: displayName,
+              difficulty,
+              max_monthly_allowance: maxAllowance,
+              quiz_hint_enabled: quizHint
+            }
+          }
         });
-        if (cErr) throw cErr;
-        if (!cData.user) throw new Error('자녀 계정 생성에 실패했습니다.');
-
-        const { error: rErr } = await sb.rpc('register_child_profile', {
-          p_child_uid: cData.user.id,
-          p_login_id: loginId,
-          p_display_name: displayName,
-          p_difficulty: difficulty,
-          p_max_allowance: maxAllowance,
-          p_quiz_hint: quizHint
-        });
-        if (rErr) throw rErr;
+        if (error) throw error;
 
         e.target.reset();
+        await new Promise(r => setTimeout(r, 400));
         await loadAllData();
         showToast(`${displayName} 자녀 계정이 생성되었습니다!`);
       } catch (err) {
-        showToast(err.message || '자녀 생성 오류', true);
+        showToast(err.message || '자녀 계정 생성 오류', true);
       } finally {
         state.loading = false;
         render();
@@ -603,28 +530,47 @@
       const w = Math.max(1, Math.min(52, Number(newWeek)));
       await sb.from('families').update({ current_week: w }).eq('id', state.family.id);
       await loadAllData();
-      showToast(`현재 진행 주차가 ${w}주차로 변경되었습니다.`);
+      showToast(`우리 가족 진행 주차가 ${w}주차로 변경되었습니다.`);
     }
 
-    async function saveCurriculumJson() {
-      const raw = document.getElementById('curriculumJsonBox').value;
+    // 총괄 관리자 전용 기능
+    async function saveGlobalCurriculumJson() {
+      const raw = document.getElementById('globalCurriculumBox').value;
       try {
         const parsed = JSON.parse(raw);
         if (!Array.isArray(parsed) || parsed.length === 0) throw new Error('배열([ ... ]) 형태의 JSON이어야 합니다.');
         const nextCur = { ...state.curriculum, [state.adminDiff]: parsed };
-        const { error } = await sb.from('curriculum_family').upsert({
-          family_id: state.family.id,
+        const { error } = await sb.from('curriculum_global').upsert({
+          id: 'default',
           data_json: nextCur,
           updated_at: new Date().toISOString()
         });
         if (error) throw error;
         await loadAllData();
-        showToast(`${state.adminDiff === 'beginner' ? '초급' : state.adminDiff === 'intermediate' ? '중급' : '고급'} 커리큘럼(${parsed.length}주)이 DB에 저장되었습니다!`);
+        showToast(`전체 가정 공용 커리큘럼(${parsed.length}주)이 배포되었습니다!`);
       } catch (err) {
-        showToast('JSON 형식 오류: ' + err.message, true);
+        showToast('JSON 오류: ' + err.message, true);
       }
     }
 
+    async function updateAssetPriceManual(ticker) {
+      const val = Number(document.getElementById(`price_${ticker}`).value);
+      if (!val || val <= 0) return showToast('올바른 가격을 입력하세요.', true);
+      const asset = state.assets.find(a => a.ticker === ticker);
+      const base = asset.asset_type === 'index' ? Number(asset.prev_close) : Number(asset.current_price);
+      const chg = base > 0 ? Number((((val - base) / base) * 100).toFixed(2)) : 0;
+      const payload = asset.asset_type === 'index'
+        ? { current_price: val, change_rate: chg, updated_at: new Date().toISOString() }
+        : { prev_close: asset.current_price, current_price: val, change_rate: chg, updated_at: new Date().toISOString() };
+      const { error } = await sb.from('assets').update(payload).eq('ticker', ticker);
+      if (error) return showToast(error.message, true);
+      await loadAllData();
+      showToast(`${asset.name} 기준가가 반영되었습니다.`);
+    }
+
+    // ==========================================
+    // 화면 렌더링
+    // ==========================================
     function renderAuth() {
       return `
       <div class="flex-1 flex flex-col justify-between p-6">
@@ -697,9 +643,7 @@
           </form>
         </div>
 
-        <p class="text-center text-xs text-[#9C7A63] pb-2">
-          각 가정은 고유 가족코드로 완전히 분리되어 안전하게 운영됩니다.
-        </p>
+        <p class="text-center text-xs text-[#9C7A63] pb-2">각 가정은 고유 가족코드로 완전히 분리되어 안전하게 운영됩니다.</p>
       </div>`;
     }
 
@@ -737,22 +681,16 @@
             </div>
             ${gureumiSVG('coin', 62)}
           </div>
-
           <div class="grid grid-cols-2 gap-2.5 bg-white/10 rounded-2xl p-3 text-xs">
             <div>
               <span class="text-[#E6D3B8] block">내 누적 수익률</span>
-              <span class="text-base font-black ${stats.retPct >= 0 ? 'text-[#FBBF24]' : 'text-[#93C5FD]'}">
-                ${stats.retPct >= 0 ? '+' : ''}${stats.retPct.toFixed(2)}%
-              </span>
+              <span class="text-base font-black ${stats.retPct >= 0 ? 'text-[#FBBF24]' : 'text-[#93C5FD]'}">${stats.retPct >= 0 ? '+' : ''}${stats.retPct.toFixed(2)}%</span>
             </div>
             <div>
               <span class="text-[#E6D3B8] block">코스피 대비 초과(α)</span>
-              <span class="text-base font-black ${stats.alpha >= 0 ? 'text-[#34D399]' : 'text-[#FCA5A5]'}">
-                ${stats.alpha >= 0 ? '+' : ''}${stats.alpha.toFixed(2)}%p (${stats.grade}등급)
-              </span>
+              <span class="text-base font-black ${stats.alpha >= 0 ? 'text-[#34D399]' : 'text-[#FCA5A5]'}">${stats.alpha >= 0 ? '+' : ''}${stats.alpha.toFixed(2)}%p (${stats.grade}등급)</span>
             </div>
           </div>
-
           <div class="mt-3 pt-3 border-t border-white/15 flex items-center justify-between text-xs">
             <span class="text-[#E6D3B8]">보유 현금 (연 3% 파킹)</span>
             <span class="font-bold text-white">${fmtPt(stats.cash)}</span>
@@ -765,9 +703,7 @@
             <h3 class="font-black text-base text-[#3A2214]">${weekPassed ? '이번 주 퀘스트 통과 완료!' : '주간 학습 퀴즈 풀고 거래소 열기'}</h3>
             <p class="text-xs text-[#7C5841] mt-0.5">이달 예상 보너스 용돈: <strong class="text-[#D97706]">${fmtWon(stats.totalAllowance)}</strong> / ${fmtWon(targetUser.max_monthly_allowance || 40000)}</p>
           </div>
-          <button onclick="state.tab='${weekPassed ? 'trade' : 'quest'}';render()" class="px-4 py-2.5 rounded-xl clay-btn-orange text-xs font-black shrink-0">
-            ${weekPassed ? '거래소 가기' : '퀘스트 시작'}
-          </button>
+          <button onclick="state.tab='${weekPassed ? 'trade' : 'quest'}';render()" class="px-4 py-2.5 rounded-xl clay-btn-orange text-xs font-black shrink-0">${weekPassed ? '거래소 가기' : '퀘스트 시작'}</button>
         </div>
 
         ${children.length > 0 ? `
@@ -777,25 +713,14 @@
             ${children.map(c => {
               const cs = getUserStats(c.id);
               const barW = Math.min(100, Math.max(12, 50 + cs.retPct * 4));
-              return `
-              <div>
-                <div class="flex justify-between font-bold mb-1">
-                  <span>🐶 ${c.display_name}</span>
-                  <span class="${cs.retPct >= 0 ? 'text-[#D97706]' : 'text-blue-600'}">${cs.retPct >= 0 ? '+' : ''}${cs.retPct.toFixed(2)}% (${cs.grade}등급)</span>
-                </div>
-                <div class="w-full h-3.5 bg-[#F3E8D6] rounded-full overflow-hidden">
-                  <div class="h-full rounded-full bg-gradient-to-r from-[#FFB81C] to-[#F4801A]" style="width:${barW}%"></div>
-                </div>
+              return `<div>
+                <div class="flex justify-between font-bold mb-1"><span>🐶 ${c.display_name}</span><span class="${cs.retPct >= 0 ? 'text-[#D97706]' : 'text-blue-600'}">${cs.retPct >= 0 ? '+' : ''}${cs.retPct.toFixed(2)}% (${cs.grade}등급)</span></div>
+                <div class="w-full h-3.5 bg-[#F3E8D6] rounded-full overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-[#FFB81C] to-[#F4801A]" style="width:${barW}%"></div></div>
               </div>`;
             }).join('')}
             <div>
-              <div class="flex justify-between font-bold mb-1 text-[#7C5841]">
-                <span>📊 코스피 지수 (기준선)</span>
-                <span>${stats.kospiPct >= 0 ? '+' : ''}${stats.kospiPct.toFixed(2)}%</span>
-              </div>
-              <div class="w-full h-3 bg-[#F3E8D6] rounded-full overflow-hidden">
-                <div class="h-full rounded-full bg-[#8D6E63]" style="width:${Math.min(100, Math.max(12, 50 + stats.kospiPct * 4))}%"></div>
-              </div>
+              <div class="flex justify-between font-bold mb-1 text-[#7C5841]"><span>📊 코스피 지수 (기준선)</span><span>${stats.kospiPct >= 0 ? '+' : ''}${stats.kospiPct.toFixed(2)}%</span></div>
+              <div class="w-full h-3 bg-[#F3E8D6] rounded-full overflow-hidden"><div class="h-full rounded-full bg-[#8D6E63]" style="width:${Math.min(100, Math.max(12, 50 + stats.kospiPct * 4))}%"></div></div>
             </div>
           </div>
         </div>` : `
@@ -837,7 +762,7 @@
             ${isPassed ? '<span class="text-xs font-black px-2.5 py-0.5 rounded-full bg-green-100 text-green-700">통과 완료 ✓</span>' : ''}
           </div>
           <h2 class="text-lg font-black text-[#3A2214] mb-3">${weekObj.title}</h2>
-          <div class="bg-[#FFF8EB] border-2 border-[#F0E2CE] rounded-2xl p-4 min-h-[130px] flex items-center">
+          <div class="bg-[#FFF8EB] border-2 border-[#F0E2CE] rounded-2xl p-4 min-h-[120px] flex items-center">
             <p class="text-sm leading-relaxed font-medium text-[#3A2214]">${weekObj.cards[state.cardIdx]}</p>
           </div>
           <div class="flex justify-between items-center mt-3">
@@ -854,7 +779,6 @@
               <p class="text-xs text-[#7C5841]">통과 시 이번 주 매매 버튼이 잠금 해제됩니다.</p>
             </div>
           </div>
-
           ${weekObj.quiz.map((qItem, qIdx) => `
             <div class="p-3.5 rounded-2xl bg-[#FFFDF9] border border-[#E6D3B8] space-y-2">
               <p class="text-xs font-black text-[#3A2214]">Q${qIdx + 1}. ${qItem.q}</p>
@@ -871,14 +795,8 @@
               ${state.quizSubmitted ? `<p class="text-[11px] font-bold text-[#166534] bg-[#DCFCE7] p-2 rounded-lg mt-1">해설: ${qItem.explanation}</p>` : ''}
             </div>
           `).join('')}
-
-          <button onclick='submitQuiz(${JSON.stringify(weekObj).replace(/'/g, "&#39;")})' class="w-full py-3.5 rounded-2xl clay-btn-orange font-black text-sm">
-            퀴즈 채점하고 거래소 잠금 해제하기
-          </button>
-
-          <div class="p-3 rounded-xl bg-[#F3E8D6]/60 text-xs text-[#5C3D28]">
-            <strong>🎯 이번 주 실전 연동 미션:</strong> ${weekObj.mission}
-          </div>
+          <button onclick='submitQuiz(${JSON.stringify(weekObj).replace(/'/g, "&#39;")})' class="w-full py-3.5 rounded-2xl clay-btn-orange font-black text-sm">퀴즈 채점하고 거래소 잠금 해제하기</button>
+          <div class="p-3 rounded-xl bg-[#F3E8D6]/60 text-xs text-[#5C3D28]"><strong>🎯 이번 주 실전 연동 미션:</strong> ${weekObj.mission}</div>
         </div>
       </div>`;
     }
@@ -903,17 +821,14 @@
             </span>
           </div>
         </div>
-
         ${!unlocked ? `
         <div class="clay-card p-4 border-2 border-[#F4801A] flex items-center gap-3">
           ${gureumiSVG('detective', 52)}
           <div class="flex-1">
             <p class="text-xs font-black text-[#3A2214]">${curWeek}주차 퀴즈를 먼저 통과해주세요!</p>
-            <p class="text-[11px] text-[#7C5841] mt-0.5">공부 후 근거 있는 투자를 위해 매매 버튼이 잠겨 있어요.</p>
             <button onclick="state.tab='quest';render()" class="mt-2 px-3 py-1.5 rounded-lg clay-btn-orange text-xs font-black">퀘스트 풀러 가기</button>
           </div>
         </div>` : ''}
-
         <div class="space-y-2.5">
           ${tradable.map(asset => {
             const hold = myHolds.find(h => h.ticker === asset.ticker);
@@ -961,36 +876,19 @@
             </div>
             ${gureumiSVG('celebrate', 58)}
           </div>
-
           <div class="space-y-2 text-xs bg-white p-3.5 rounded-2xl border border-[#F0E2CE]">
-            <div class="flex justify-between">
-              <span class="text-[#7C5841]">① 과정 보상 (퀘스트 ${stats.questsDone}회 완료)</span>
-              <span class="font-black text-[#3A2214]">${fmtWon(stats.processReward)}</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-[#7C5841]">② 성과 보상 (코스피 대비 ${stats.alpha>=0?'+':''}${stats.alpha.toFixed(2)}%p · ${stats.grade}등급)</span>
-              <span class="font-black text-[#D97706]">${fmtWon(stats.perfReward)}</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-[#7C5841]">③ 오답노트 복기 보너스</span>
-              <span class="font-black text-green-700">+${fmtWon(stats.mistakeBonus)}</span>
-            </div>
-            <div class="pt-2 border-t border-[#F0E2CE] flex justify-between items-center text-sm">
-              <span class="font-black">총 정산 보너스 용돈</span>
-              <span class="font-black text-lg text-[#F4801A]">${fmtWon(stats.totalAllowance)}</span>
-            </div>
+            <div class="flex justify-between"><span class="text-[#7C5841]">① 과정 보상 (퀘스트 ${stats.questsDone}회 완료)</span><span class="font-black">${fmtWon(stats.processReward)}</span></div>
+            <div class="flex justify-between"><span class="text-[#7C5841]">② 성과 보상 (코스피 대비 ${stats.alpha>=0?'+':''}${stats.alpha.toFixed(2)}%p · ${stats.grade}등급)</span><span class="font-black text-[#D97706]">${fmtWon(stats.perfReward)}</span></div>
+            <div class="flex justify-between"><span class="text-[#7C5841]">③ 오답노트 복기 보너스</span><span class="font-black text-green-700">+${fmtWon(stats.mistakeBonus)}</span></div>
+            <div class="pt-2 border-t border-[#F0E2CE] flex justify-between items-center text-sm"><span class="font-black">총 정산 보너스 용돈</span><span class="font-black text-lg text-[#F4801A]">${fmtWon(stats.totalAllowance)}</span></div>
           </div>
-
-          <div class="mt-3 flex items-center justify-between text-xs">
-            <span class="font-bold ${stats.settlement?.parent_approved ? 'text-green-700' : 'text-[#9C7A63]'}">
-              ${stats.settlement?.parent_approved ? '✅ 부모님 확인 도장 완료!' : '⏳ 부모님 정산 확인 대기 중'}
-            </span>
+          <div class="mt-3 text-xs font-bold ${stats.settlement?.parent_approved ? 'text-green-700' : 'text-[#9C7A63]'}">
+            ${stats.settlement?.parent_approved ? '✅ 부모님 확인 도장 완료!' : '⏳ 부모님 정산 확인 대기 중'}
           </div>
-
           ${stats.grade === 'C' && state.profile.id === targetUser.id ? `
           <form onsubmit="saveMistakeNote(event)" class="mt-3 pt-3 border-t border-[#F0E2CE] space-y-2">
-            <label class="block text-xs font-black text-[#3A2214]">📝 이달의 패인 오답노트 (작성 시 복기 보너스 지급)</label>
-            <textarea name="mistakeNote" rows="2" placeholder="이번 달 수익률이 코스피보다 낮았던 이유를 1~3줄로 적어보세요." class="w-full p-2.5 rounded-xl border border-[#E6D3B8] text-xs">${stats.settlement?.mistake_note || ''}</textarea>
+            <label class="block text-xs font-black">📝 이달의 패인 오답노트 (작성 시 복기 보너스 지급)</label>
+            <textarea name="mistakeNote" rows="2" placeholder="수익률이 낮았던 이유를 1~3줄로 적어보세요." class="w-full p-2.5 rounded-xl border border-[#E6D3B8] text-xs">${stats.settlement?.mistake_note || ''}</textarea>
             <button type="submit" class="px-4 py-2 rounded-xl clay-btn-brown text-xs font-black">오답노트 제출</button>
           </form>` : ''}
         </div>
@@ -1001,14 +899,9 @@
           <div class="space-y-2.5">
             ${myTxs.map(tx => {
               const a = state.assets.find(x => x.ticker === tx.ticker);
-              return `
-              <div class="p-3 rounded-2xl bg-[#FFFDF9] border border-[#E6D3B8] text-xs">
-                <div class="flex justify-between font-black">
-                  <span><span class="${tx.side==='BUY'?'text-red-500':'text-blue-600'}">[${tx.side==='BUY'?'매수':'매도'}]</span> ${a?.name || tx.ticker} ${tx.quantity}주</span>
-                  <span>${fmtPt(tx.price)}</span>
-                </div>
+              return `<div class="p-3 rounded-2xl bg-[#FFFDF9] border border-[#E6D3B8] text-xs">
+                <div class="flex justify-between font-black"><span><span class="${tx.side==='BUY'?'text-red-500':'text-blue-600'}">[${tx.side==='BUY'?'매수':'매도'}]</span> ${a?.name || tx.ticker} ${tx.quantity}주</span><span>${fmtPt(tx.price)}</span></div>
                 <p class="mt-1.5 text-[#5C3D28] bg-[#FFF8EB] px-2.5 py-1.5 rounded-lg">💬 "${tx.reason}"</p>
-                <p class="text-[10px] text-[#9C7A63] mt-1">${tx.week_num}주차 · 수수료 ${fmtPt(tx.fee)}</p>
               </div>`;
             }).join('')}
           </div>`}
@@ -1020,20 +913,13 @@
       return `
       <div class="p-4 space-y-4 pb-24">
         <div class="clay-card p-5">
-          <div class="flex items-center gap-3 mb-3">
-            ${gureumiSVG('coin', 56)}
-            <div>
-              <h2 class="text-lg font-black">스톡퀘스트 사용법 & 규칙</h2>
-              <p class="text-xs text-[#7C5841]">구름이와 함께 지키는 3단계 주간 루틴</p>
-            </div>
-          </div>
+          <div class="flex items-center gap-3 mb-3">${gureumiSVG('coin', 56)}<div><h2 class="text-lg font-black">스톡퀘스트 사용법 & 규칙</h2><p class="text-xs text-[#7C5841]">구름이와 지키는 3단계 주간 루틴</p></div></div>
           <ol class="space-y-2.5 text-xs">
-            <li class="p-3 rounded-xl bg-[#FFF8EB]"><strong class="text-[#F4801A]">1단계 (주말 퀘스트):</strong> 학습 카드를 읽고 3문제 중 2문제 이상 맞히면 거래소 버튼이 열립니다.</li>
-            <li class="p-3 rounded-xl bg-[#FFF8EB]"><strong class="text-[#F4801A]">2단계 (신중한 매매):</strong> 매매 이유 한 줄을 꼭 적어야 체결되며, 한 종목은 최대 40%까지만 담을 수 있어요.</li>
-            <li class="p-3 rounded-xl bg-[#FFF8EB]"><strong class="text-[#F4801A]">3단계 (월말 용돈 정산):</strong> 과정 보상(최대 50%) + 코스피 대비 초과성과 보상(최대 50%)을 합산해 부모님 도장을 받습니다.</li>
+            <li class="p-3 rounded-xl bg-[#FFF8EB]"><strong class="text-[#F4801A]">1단계 (주말 퀘스트):</strong> 학습 카드를 읽고 3문제 중 2문제 이상 맞히면 거래소가 열립니다.</li>
+            <li class="p-3 rounded-xl bg-[#FFF8EB]"><strong class="text-[#F4801A]">2단계 (신중한 매매):</strong> 매매 이유 한 줄을 적어야 체결되며, 한 종목은 최대 40%까지만 담을 수 있어요.</li>
+            <li class="p-3 rounded-xl bg-[#FFF8EB]"><strong class="text-[#F4801A]">3단계 (월말 용돈 정산):</strong> 과정 보상(50%) + 코스피 대비 초과성과 보상(50%)을 합산해 부모님 도장을 받습니다.</li>
           </ol>
         </div>
-
         <div class="clay-card p-4 text-xs space-y-2">
           <h3 class="font-black text-sm mb-2">월간 성과 등급 기준 (코스피 대비 알파)</h3>
           <div class="flex justify-between p-2 rounded-lg bg-[#FEF3C7]"><span>🏆 <strong>S등급</strong> (+3%p 이상 초과)</span><span>성과 보상 100%</span></div>
@@ -1050,23 +936,12 @@
       return `
       <div class="fixed inset-0 bg-black/50 z-50 flex items-end sm:items-center justify-center p-4">
         <div class="clay-card w-full max-w-md p-5 bg-[#FFFDF9]">
-          <div class="flex justify-between items-center mb-3">
-            <h3 class="font-black text-lg">${asset.name} ${side === 'BUY' ? '매수 주문' : '매도 주문'}</h3>
-            <button onclick="state.tradeModal=null;render()" class="text-sm font-black text-[#9C7A63]">✕</button>
-          </div>
+          <div class="flex justify-between items-center mb-3"><h3 class="font-black text-lg">${asset.name} ${side === 'BUY' ? '매수 주문' : '매도 주문'}</h3><button onclick="state.tradeModal=null;render()" class="text-sm font-black text-[#9C7A63]">✕</button></div>
           <p class="text-xs text-[#7C5841] mb-3">현재 기준가: <strong>${fmtPt(asset.current_price)}</strong> (수수료 0.2% 별도)</p>
           <form onsubmit="submitTrade(event)" class="space-y-3">
-            <div>
-              <label class="block text-xs font-bold mb-1">주문 수량 (주)</label>
-              <input name="quantity" type="number" min="1" value="1" required class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#E6D3B8] font-black" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold mb-1">매매 이유 한 줄 (필수 기록)</label>
-              <input name="reason" required placeholder="예: 반도체 수출 증가 뉴스와 분산 비중 조절을 위해 매수" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#E6D3B8] text-xs font-bold" />
-            </div>
-            <button type="submit" ${state.loading?'disabled':''} class="w-full py-3 rounded-2xl clay-btn-orange font-black text-sm">
-              ${state.loading ? '체결 처리 중...' : '주문 확정하기'}
-            </button>
+            <div><label class="block text-xs font-bold mb-1">주문 수량 (주)</label><input name="quantity" type="number" min="1" value="1" required class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#E6D3B8] font-black" /></div>
+            <div><label class="block text-xs font-bold mb-1">매매 이유 한 줄 (필수 기록)</label><input name="reason" required placeholder="예: 반도체 실적 개선과 분산 투자를 위해 매수" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#E6D3B8] text-xs font-bold" /></div>
+            <button type="submit" ${state.loading?'disabled':''} class="w-full py-3 rounded-2xl clay-btn-orange font-black text-sm">${state.loading ? '체결 처리 중...' : '주문 확정하기'}</button>
           </form>
         </div>
       </div>`;
@@ -1083,30 +958,25 @@
           <div class="flex justify-between items-center pb-3 border-b border-[#E6D3B8]">
             <div>
               <span class="text-[11px] font-black text-[#F4801A]">우리 가정 고유 코드: ${state.family?.family_code || ''}</span>
-              <h3 class="font-black text-lg">🔒 부모님 통합 관리실</h3>
+              <h3 class="font-black text-lg">🔒 우리 가정 부모 관리실</h3>
             </div>
             <button onclick="state.parentModal=false;render()" class="px-3 py-1 rounded-xl bg-[#F3E8D6] text-xs font-black">닫기</button>
           </div>
-
           ${!isParent ? `
           <div class="py-8 text-center space-y-3">
-            <p class="text-sm font-bold text-[#3A2214]">부모님 계정으로 로그인해야 관리 기능을 사용할 수 있습니다.</p>
+            <p class="text-sm font-bold">부모님 계정으로 로그인해야 사용할 수 있습니다.</p>
             <button onclick="handleLogout()" class="px-5 py-2.5 rounded-xl clay-btn-brown text-xs font-black">로그아웃 후 부모 계정 전환</button>
           </div>` : `
-          <div class="grid grid-cols-3 gap-1.5 bg-[#F3E8D6] p-1 rounded-xl my-3 text-xs font-black">
-            <button onclick="state.parentTab='children';render()" class="py-2 rounded-lg ${state.parentTab==='children'?'bg-[#3A2214] text-white':'text-[#7C5841]'}">자녀 관리</button>
-            <button onclick="state.parentTab='settlements';render()" class="py-2 rounded-lg ${state.parentTab==='settlements'?'bg-[#3A2214] text-white':'text-[#7C5841]'}">정산·주차</button>
-            <button onclick="state.parentTab='curriculum';render()" class="py-2 rounded-lg ${state.parentTab==='curriculum'?'bg-[#3A2214] text-white':'text-[#7C5841]'}">커리큘럼</button>
+          <div class="grid grid-cols-2 gap-1.5 bg-[#F3E8D6] p-1 rounded-xl my-3 text-xs font-black">
+            <button onclick="state.parentTab='children';render()" class="py-2 rounded-lg ${state.parentTab==='children'?'bg-[#3A2214] text-white':'text-[#7C5841]'}">자녀 계정 관리</button>
+            <button onclick="state.parentTab='settlements';render()" class="py-2 rounded-lg ${state.parentTab==='settlements'?'bg-[#3A2214] text-white':'text-[#7C5841]'}">주차·용돈 정산</button>
           </div>
-
           ${state.parentTab === 'children' ? `
           <div class="space-y-4 text-xs">
-            <div class="p-3.5 rounded-2xl bg-white border border-[#E6D3B8]">
-              <p class="font-black text-sm mb-1">📋 자녀 로그인 안내 정보</p>
-              <p class="text-[#7C5841]">자녀 스마트폰에서 접속 후 아래 가족코드와 생성한 아이디·비밀번호로 로그인하세요.</p>
-              <div class="mt-2 p-2.5 rounded-xl bg-[#FFF8EB] font-black text-center text-base text-[#F4801A]">가족코드: ${state.family?.family_code || ''}</div>
+            <div class="p-3 rounded-2xl bg-white border border-[#E6D3B8] text-center">
+              <p class="text-[#7C5841]">자녀 스마트폰에서 아래 가족코드와 아이디·비번으로 입장합니다.</p>
+              <p class="mt-1.5 font-black text-base text-[#F4801A]">가족코드: ${state.family?.family_code || ''}</p>
             </div>
-
             <form onsubmit="createChildAccount(event)" class="p-3.5 rounded-2xl bg-white border border-[#E6D3B8] space-y-2.5">
               <p class="font-black text-sm">➕ 새 자녀 계정 추가</p>
               <div class="grid grid-cols-2 gap-2">
@@ -1122,74 +992,99 @@
                 </select>
               </div>
               <div class="flex items-center justify-between gap-2">
-                <input name="maxAllowance" type="number" value="40000" step="5000" class="w-1/2 px-3 py-2 rounded-xl border border-[#E6D3B8]" placeholder="월 최대 용돈(원)" />
+                <input name="maxAllowance" type="number" value="40000" step="5000" class="w-1/2 px-3 py-2 rounded-xl border border-[#E6D3B8]" />
                 <label class="flex items-center gap-1.5 font-bold"><input name="quizHint" type="checkbox" checked /> 퀴즈 힌트 허용</label>
               </div>
               <button type="submit" ${state.loading?'disabled':''} class="w-full py-2.5 rounded-xl clay-btn-orange font-black">자녀 계정 생성하기</button>
             </form>
-
             <div class="space-y-2">
-              <p class="font-black text-sm">등록된 자녀 목록 (${children.length}명)</p>
-              ${children.map(c => `
-                <div class="p-3 rounded-xl bg-white border border-[#E6D3B8] flex justify-between items-center">
-                  <div>
-                    <p class="font-black">${c.display_name} <span class="text-[#9C7A63]">(@${c.login_id})</span></p>
-                    <p class="text-[11px] text-[#7C5841]">난이도: ${c.difficulty} · 월 한도: ${fmtWon(c.max_monthly_allowance)}</p>
-                  </div>
-                  <span class="font-black text-[#D97706]">${fmtPt(c.cash_balance)}</span>
-                </div>
-              `).join('')}
+              <p class="font-black text-sm">등록된 자녀 (${children.length}명)</p>
+              ${children.map(c => `<div class="p-3 rounded-xl bg-white border border-[#E6D3B8] flex justify-between items-center">
+                <div><p class="font-black">${c.display_name} (@${c.login_id})</p><p class="text-[11px] text-[#7C5841]">난이도: ${c.difficulty} · 한도 ${fmtWon(c.max_monthly_allowance)}</p></div>
+                <span class="font-black text-[#D97706]">${fmtPt(c.cash_balance)}</span>
+              </div>`).join('')}
             </div>
-          </div>` : state.parentTab === 'settlements' ? `
+          </div>` : `
           <div class="space-y-4 text-xs">
             <div class="p-3.5 rounded-2xl bg-white border border-[#E6D3B8] flex items-center justify-between">
-              <div>
-                <p class="font-black">현재 가족 진행 주차</p>
-                <p class="text-[#7C5841]">모든 자녀에게 동일하게 적용됩니다.</p>
-              </div>
+              <div><p class="font-black">우리 가족 진행 주차</p><p class="text-[#7C5841]">가정 내 모든 자녀에게 동일 적용</p></div>
               <div class="flex items-center gap-2">
                 <button onclick="updateFamilyWeek(${(state.family?.current_week||1)-1})" class="px-2.5 py-1 rounded-lg bg-[#F3E8D6] font-black">-</button>
                 <span class="font-black text-base">${state.family?.current_week || 1}주</span>
                 <button onclick="updateFamilyWeek(${(state.family?.current_week||1)+1})" class="px-2.5 py-1 rounded-lg bg-[#F3E8D6] font-black">+</button>
               </div>
             </div>
-
             ${children.map(c => {
               const cs = getUserStats(c.id);
-              return `
-              <div class="p-3.5 rounded-2xl bg-white border border-[#E6D3B8] space-y-2">
-                <div class="flex justify-between font-black text-sm">
-                  <span>${c.display_name} 이달 정산</span>
-                  <span class="text-[#F4801A]">${fmtWon(cs.totalAllowance)}</span>
-                </div>
-                <p class="text-[#7C5841]">수익률 ${cs.retPct.toFixed(2)}% (알파 ${cs.alpha.toFixed(2)}%p · ${cs.grade}등급) · 퀘스트 ${cs.questsDone}회</p>
+              return `<div class="p-3.5 rounded-2xl bg-white border border-[#E6D3B8] space-y-2">
+                <div class="flex justify-between font-black text-sm"><span>${c.display_name} 이달 정산</span><span class="text-[#F4801A]">${fmtWon(cs.totalAllowance)}</span></div>
+                <p class="text-[#7C5841]">수익률 ${cs.retPct.toFixed(2)}% (알파 ${cs.alpha.toFixed(2)}%p · ${cs.grade}등급)</p>
                 <button onclick="approveChildSettlement('${c.id}')" class="w-full py-2 rounded-xl ${cs.settlement?.parent_approved ? 'bg-green-100 text-green-700' : 'clay-btn-brown'} font-black">
                   ${cs.settlement?.parent_approved ? '✅ 정산 도장 승인 완료' : '부모님 확인 도장 찍기'}
                 </button>
               </div>`;
             }).join('')}
-          </div>` : `
-          <div class="space-y-3 text-xs">
-            <div class="grid grid-cols-3 gap-1 bg-[#F3E8D6] p-1 rounded-xl font-black">
-              <button onclick="state.adminDiff='beginner';render()" class="py-1.5 rounded-lg ${state.adminDiff==='beginner'?'bg-[#F4801A] text-white':''}">초급 JSON</button>
-              <button onclick="state.adminDiff='intermediate';render()" class="py-1.5 rounded-lg ${state.adminDiff==='intermediate'?'bg-[#F4801A] text-white':''}">중급 JSON</button>
-              <button onclick="state.adminDiff='advanced';render()" class="py-1.5 rounded-lg ${state.adminDiff==='advanced'?'bg-[#F4801A] text-white':''}">고급 JSON</button>
-            </div>
-            <p class="text-[#7C5841]">생성해 둔 13주 전체 커리큘럼 JSON을 아래 칸에 붙여넣고 저장하면 우리 가족 DB에 영구 반영됩니다.</p>
-            <textarea id="curriculumJsonBox" rows="8" class="w-full p-2.5 rounded-xl border border-[#E6D3B8] font-mono text-[11px]">${JSON.stringify(state.curriculum[state.adminDiff], null, 2)}</textarea>
-            <button onclick="saveCurriculumJson()" class="w-full py-2.5 rounded-xl clay-btn-orange font-black">DB에 커리큘럼 저장하기</button>
           </div>`}
           `}
         </div>
       </div>`;
     }
 
+    function renderSuperAdminModal() {
+      if (!state.superModal || !state.profile?.is_super_admin) return '';
+      return `
+      <div class="fixed inset-0 bg-black/65 z-50 flex items-center justify-center p-3">
+        <div class="clay-card w-full max-w-md max-h-[90vh] overflow-y-auto p-5 bg-[#FFFDF9]">
+          <div class="flex justify-between items-center pb-3 border-b border-[#E6D3B8]">
+            <div>
+              <span class="text-[11px] font-black text-[#D97706]">전체 서비스 마스터 권한</span>
+              <h3 class="font-black text-lg">👑 총괄 관리자실</h3>
+            </div>
+            <button onclick="state.superModal=false;render()" class="px-3 py-1 rounded-xl bg-[#F3E8D6] text-xs font-black">닫기</button>
+          </div>
+          <div class="grid grid-cols-3 gap-1 bg-[#F3E8D6] p-1 rounded-xl my-3 text-xs font-black">
+            <button onclick="state.superTab='curriculum';render()" class="py-2 rounded-lg ${state.superTab==='curriculum'?'bg-[#3A2214] text-white':'text-[#7C5841]'}">공용 커리큘럼</button>
+            <button onclick="state.superTab='prices';render()" class="py-2 rounded-lg ${state.superTab==='prices'?'bg-[#3A2214] text-white':'text-[#7C5841]'}">종목 기준가</button>
+            <button onclick="state.superTab='families';render()" class="py-2 rounded-lg ${state.superTab==='families'?'bg-[#3A2214] text-white':'text-[#7C5841]'}">가입 가정(${state.allFamilies.length})</button>
+          </div>
+
+          ${state.superTab === 'curriculum' ? `
+          <div class="space-y-3 text-xs">
+            <div class="grid grid-cols-3 gap-1 bg-[#F3E8D6] p-1 rounded-xl font-black">
+              <button onclick="state.adminDiff='beginner';render()" class="py-1.5 rounded-lg ${state.adminDiff==='beginner'?'bg-[#F4801A] text-white':''}">초급 13주</button>
+              <button onclick="state.adminDiff='intermediate';render()" class="py-1.5 rounded-lg ${state.adminDiff==='intermediate'?'bg-[#F4801A] text-white':''}">중급 13주</button>
+              <button onclick="state.adminDiff='advanced';render()" class="py-1.5 rounded-lg ${state.adminDiff==='advanced'?'bg-[#F4801A] text-white':''}">고급 13주</button>
+            </div>
+            <p class="text-[#7C5841]">여기서 저장한 커리큘럼은 <strong>모든 가정에 공통 배포</strong>됩니다.</p>
+            <textarea id="globalCurriculumBox" rows="8" class="w-full p-2.5 rounded-xl border border-[#E6D3B8] font-mono text-[11px]">${JSON.stringify(state.curriculum[state.adminDiff], null, 2)}</textarea>
+            <button onclick="saveGlobalCurriculumJson()" class="w-full py-2.5 rounded-xl clay-btn-orange font-black">전체 가정 공용 커리큘럼 저장</button>
+          </div>` : state.superTab === 'prices' ? `
+          <div class="space-y-2 text-xs">
+            ${state.assets.map(a => `
+              <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#FFF8EB] border border-[#E6D3B8]">
+                <span class="font-black">${a.name}</span>
+                <div class="flex items-center gap-1.5">
+                  <input id="price_${a.ticker}" type="number" step="any" value="${a.current_price}" class="w-24 px-2 py-1 rounded-lg border border-[#E6D3B8] text-right font-bold" />
+                  <button onclick="updateAssetPriceManual('${a.ticker}')" class="px-2.5 py-1 rounded-lg clay-btn-brown font-black">반영</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>` : `
+          <div class="space-y-2 text-xs">
+            ${state.allFamilies.map(f => `
+              <div class="p-3 rounded-xl bg-[#FFF8EB] border border-[#E6D3B8] flex justify-between items-center">
+                <div><p class="font-black">${f.family_name}</p><p class="text-[11px] text-[#7C5841]">코드: ${f.family_code} · ${f.current_week}주차 진행</p></div>
+                <span class="text-[11px] text-[#9C7A63]">${new Date(f.created_at).toLocaleDateString('ko-KR')}</span>
+              </div>
+            `).join('')}
+          </div>`}
+        </div>
+      </div>`;
+    }
+
     function render() {
       const root = document.getElementById('app');
-      const toastHtml = state.toast ? `
-        <div class="fixed top-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl shadow-xl text-xs font-black text-white ${state.toast.isError ? 'bg-red-600' : 'bg-[#3A2214]'}">
-          ${state.toast.msg}
-        </div>` : '';
+      const toastHtml = state.toast ? `<div class="fixed top-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl shadow-xl text-xs font-black text-white ${state.toast.isError ? 'bg-red-600' : 'bg-[#3A2214]'}">${state.toast.msg}</div>` : '';
 
       if (!state.session || !state.profile) {
         root.innerHTML = toastHtml + renderAuth();
@@ -1204,7 +1099,7 @@
 
       root.innerHTML = `
         ${toastHtml}
-        <header class="sticky top-0 z-30 bg-[#FDF7ED]/95 backdrop-blur px-4 py-3 border-b border-[#F0E2CE] flex items-center justify-between">
+        <header class="sticky top-0 z-30 bg-[#FDF7ED]/95 backdrop-blur px-3.5 py-3 border-b border-[#F0E2CE] flex items-center justify-between">
           <div class="flex items-center gap-2">
             ${gureumiSVG('coin', 34)}
             <div>
@@ -1212,34 +1107,26 @@
               <span class="text-[10px] font-bold text-[#9C7A63]">${state.profile.display_name} · ${state.family?.current_week || 1}주차</span>
             </div>
           </div>
-          <div class="flex items-center gap-1.5">
-            <button onclick="state.parentModal=true;render()" class="px-2.5 py-1.5 rounded-xl bg-[#FFF8EB] border border-[#E6D3B8] text-xs font-black text-[#3A2214]">🔒 관리실</button>
-            <button onclick="handleLogout()" class="px-2.5 py-1.5 rounded-xl bg-[#F3E8D6] text-xs font-bold text-[#7C5841]">로그아웃</button>
+          <div class="flex items-center gap-1">
+            ${state.profile.is_super_admin ? `<button onclick="state.superModal=true;render()" class="px-2 py-1.5 rounded-xl bg-[#FEF3C7] border border-[#F59E0B] text-[11px] font-black text-[#92400E]">👑 총괄실</button>` : ''}
+            <button onclick="state.parentModal=true;render()" class="px-2 py-1.5 rounded-xl bg-[#FFF8EB] border border-[#E6D3B8] text-[11px] font-black text-[#3A2214]">🔒 관리실</button>
+            <button onclick="handleLogout()" class="px-2 py-1.5 rounded-xl bg-[#F3E8D6] text-[11px] font-bold text-[#7C5841]">나가기</button>
           </div>
         </header>
 
         <main class="flex-1">${content}</main>
 
         <nav class="fixed bottom-0 w-full max-w-md bg-[#FFFDF9] border-t-2 border-[#F0E2CE] grid grid-cols-5 py-2 px-1 text-[11px] font-black z-30">
-          <button onclick="state.tab='home';render()" class="flex flex-col items-center gap-0.5 py-1 rounded-xl ${state.tab==='home'?'text-[#F4801A] bg-[#FFF8EB]':'text-[#9C7A63]'}">
-            <span>🏠</span><span>홈</span>
-          </button>
-          <button onclick="state.tab='quest';render()" class="flex flex-col items-center gap-0.5 py-1 rounded-xl ${state.tab==='quest'?'text-[#F4801A] bg-[#FFF8EB]':'text-[#9C7A63]'}">
-            <span>📚</span><span>퀘스트</span>
-          </button>
-          <button onclick="state.tab='trade';render()" class="flex flex-col items-center gap-0.5 py-1 rounded-xl ${state.tab==='trade'?'text-[#F4801A] bg-[#FFF8EB]':'text-[#9C7A63]'}">
-            <span>📈</span><span>거래소</span>
-          </button>
-          <button onclick="state.tab='journal';render()" class="flex flex-col items-center gap-0.5 py-1 rounded-xl ${state.tab==='journal'?'text-[#F4801A] bg-[#FFF8EB]':'text-[#9C7A63]'}">
-            <span>🧾</span><span>일지·정산</span>
-          </button>
-          <button onclick="state.tab='guide';render()" class="flex flex-col items-center gap-0.5 py-1 rounded-xl ${state.tab==='guide'?'text-[#F4801A] bg-[#FFF8EB]':'text-[#9C7A63]'}">
-            <span>❓</span><span>사용법</span>
-          </button>
+          <button onclick="state.tab='home';render()" class="flex flex-col items-center gap-0.5 py-1 rounded-xl ${state.tab==='home'?'text-[#F4801A] bg-[#FFF8EB]':'text-[#9C7A63]'}"><span>🏠</span><span>홈</span></button>
+          <button onclick="state.tab='quest';render()" class="flex flex-col items-center gap-0.5 py-1 rounded-xl ${state.tab==='quest'?'text-[#F4801A] bg-[#FFF8EB]':'text-[#9C7A63]'}"><span>📚</span><span>퀘스트</span></button>
+          <button onclick="state.tab='trade';render()" class="flex flex-col items-center gap-0.5 py-1 rounded-xl ${state.tab==='trade'?'text-[#F4801A] bg-[#FFF8EB]':'text-[#9C7A63]'}"><span>📈</span><span>거래소</span></button>
+          <button onclick="state.tab='journal';render()" class="flex flex-col items-center gap-0.5 py-1 rounded-xl ${state.tab==='journal'?'text-[#F4801A] bg-[#FFF8EB]':'text-[#9C7A63]'}"><span>🧾</span><span>일지·정산</span></button>
+          <button onclick="state.tab='guide';render()" class="flex flex-col items-center gap-0.5 py-1 rounded-xl ${state.tab==='guide'?'text-[#F4801A] bg-[#FFF8EB]':'text-[#9C7A63]'}"><span>❓</span><span>사용법</span></button>
         </nav>
 
         ${renderTradeModal()}
         ${renderParentModal()}
+        ${renderSuperAdminModal()}
       `;
     }
 
